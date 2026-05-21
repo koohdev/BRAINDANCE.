@@ -1,0 +1,3135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BRAINDANCE.</title>
+  <link rel="icon" type="image/jpeg" href="TETSUO.jpeg" />
+  <link rel="icon" type="image/png" href="TETSUO.png" />
+  <link rel="apple-touch-icon" href="TETSUO.png" />
+  <link rel="apple-touch-icon" href="TETSUO.jpeg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BRAINDANCE." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: { fontFamily: { mono: ["JetBrains Mono", "monospace"] } },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: "JetBrains Mono", monospace;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#fdfcfc] dark:bg-[#0f0e0e] pb-24 min-h-screen text-[#201d1d] dark:text-[#e5e5e5] transition-colors duration-300">
+  <!-- Boot Loader Overlay -->
+  <!-- Apply boot theme before first paint: inline script runs synchronously before overlay renders -->
+  <script>
+    (function () {
+      var dark = localStorage.getItem('dark_mode') === 'true';
+      window._bootIsDark = dark;
+      // Write inline style so the overlay gets the right bg before it's even painted
+      document.write('<style id="boot-theme-style">'
+        + '#boot-overlay{'
+        + 'background:' + (dark ? '#0f0e0e' : '#fdfcfc') + ';'
+        + '}'
+        + '#boot-title{color:' + (dark ? '#a0a0a0' : '#9a9898') + ';}'
+        + '#boot-lines{color:' + (dark ? '#e5e5e5' : '#201d1d') + ';}'
+        + '#boot-cursor{background:' + (dark ? '#e5e5e5' : '#201d1d') + ';}'
+        + '</style>');
+    })();
+  </script>
+  <div id="boot-overlay" style="position:fixed;inset:0;z-index:9999;font-family:'JetBrains Mono',monospace;">
+    <!-- Title: pinned independently — never affected by lines below -->
+    <div
+      style="position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:100%;max-width:420px;padding:0 2rem;">
+      <div id="boot-title" style="font-size:10px;font-weight:700;letter-spacing:0.1em;">BRAINDANCE.</div>
+    </div>
+    <!-- Boot lines: anchored independently below the title -->
+    <div
+      style="position:absolute;top:calc(38% + 12px);left:50%;transform:translateX(-50%);width:100%;max-width:420px;padding:0 2rem;">
+      <div id="boot-lines" style="font-size:11px;line-height:2;height:154px;overflow:hidden;"></div>
+      <div id="boot-cursor"
+        style="display:inline-block;width:8px;height:13px;vertical-align:middle;margin-left:2px;animation:blink 0.7s step-end infinite;">
+      </div>
+    </div>
+    <style>
+      @keyframes blink {
+
+        0%,
+        100% {
+          opacity: 1
+        }
+
+        50% {
+          opacity: 0
+        }
+      }
+
+      #boot-overlay {
+        transition: opacity 0.4s ease;
+      }
+    </style>
+  </div>
+
+  <header
+    class="flex justify-between items-center mx-auto px-4 py-4 border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] border-b max-w-md landscape:max-w-5xl md:max-w-5xl">
+    <div class="font-bold dark:text-[#fdfcfc] text-xs tracking-tight">BRAINDANCE.</div>
+    <div class="flex items-center gap-2">
+      <div class="relative">
+        <button id="header-logs-btn" onclick="switchPage('logs')"
+          class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] transition cursor-pointer select-none">
+          [LOGS]
+        </button>
+        <span id="log-badge"
+          class="hidden -top-1 -right-1 absolute flex justify-center items-center bg-red-600 rounded-full w-3.5 h-3.5 font-bold text-[7px] text-white">
+          0
+        </span>
+      </div>
+      <button id="header-settings-btn" onclick="switchPage('settings')"
+        class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] transition cursor-pointer select-none">
+        [SETTINGS]
+      </button>
+    </div>
+  </header>
+
+  <!-- Header Control Macros Row -->
+  <div class="flex justify-between gap-2 mx-auto mt-3 px-4 py-2 max-w-md landscape:max-w-5xl md:max-w-5xl">
+    <button onclick="runMacro('lock')" id="btn-lock"
+      class="flex-1 bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+      [LOCK_PC]
+    </button>
+    <button onclick="runMacro('empty-memory')" id="btn-empty"
+      class="flex-1 bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+      [FLUSH_RAM]
+    </button>
+    <button onclick="runMacro('close-games')" id="btn-close-games"
+      class="flex-1 bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+      [GAME_MODE]
+    </button>
+  </div>
+
+  <!-- Mini Terminal Output Toast -->
+  <div id="macro-console"
+    class="hidden mx-auto mt-1 px-4 max-w-md landscape:max-w-5xl md:max-w-5xl font-mono text-[#646262] text-[10px] dark:text-[#a0a0a0]">
+    &gt; <span id="macro-console-text">SYS_INIT_OK</span>
+  </div>
+
+  <!-- Floating Bottom Navigation -->
+  <style>
+    /* ── Nav pill base ── */
+    .nav-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      cursor: grab;
+      user-select: none;
+      outline: none;
+      position: relative;
+      z-index: 1;
+      /* Color + opacity transitions; transform handled by drag JS */
+      transition:
+        background-color 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 200ms ease,
+        box-shadow 260ms ease;
+    }
+
+    .nav-pill:active {
+      cursor: grabbing;
+    }
+
+    /* Inactive */
+    .nav-pill.nav-inactive {
+      background-color: transparent;
+      color: #646262;
+      opacity: 0.72;
+      box-shadow: none;
+    }
+
+    .dark .nav-pill.nav-inactive {
+      color: #a0a0a0;
+    }
+
+    .nav-pill.nav-inactive:hover {
+      background-color: rgba(15, 0, 0, 0.04);
+      color: #201d1d;
+      opacity: 1;
+    }
+
+    .dark .nav-pill.nav-inactive:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: #fdfcfc;
+    }
+
+    /* Active */
+    .nav-pill.nav-active {
+      background-color: #201d1d;
+      color: #fdfcfc;
+      opacity: 1;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .dark .nav-pill.nav-active {
+      background-color: #e5e5e5;
+      color: #0f0e0e;
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Pop keyframe on tab land */
+    @keyframes navPop {
+      0% {
+        transform: scale(0.88);
+      }
+
+      55% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1.00);
+      }
+    }
+
+    .nav-pill.nav-pop {
+      animation: navPop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Dragging pill clone floats above everything */
+    #nav-drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      opacity: 0.92;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      transform: scale(1.08);
+      transition: box-shadow 120ms ease;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div class="right-0 bottom-[1.5rem] left-0 z-50 fixed flex justify-center pointer-events-none">
+    <nav id="bottom-nav"
+      class="flex items-center gap-1 bg-[#fdfcfc]/95 dark:bg-[#151414]/95 shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-md mx-4 p-1 border border-[rgba(15,0,0,0.15)] dark:border-[rgba(255,255,255,0.1)] rounded-full pointer-events-auto">
+      <!-- onclick removed — navigation handled entirely by the drag/tap pointer system below -->
+      <button id="tab-monitor-btn" class="nav-pill nav-active">
+        [1. MONITOR]
+      </button>
+      <button id="tab-tools-btn" class="nav-pill nav-inactive">
+        [2. AIRDROP]
+      </button>
+      <button id="tab-files-btn" class="nav-pill nav-inactive">
+        [3. FILES]
+      </button>
+      <button id="tab-controls-btn" class="nav-pill nav-inactive">
+        [4. CONTROLS]
+      </button>
+    </nav>
+  </div>
+
+  <main class="mx-auto mt-6 px-4 max-w-md landscape:max-w-5xl md:max-w-5xl">
+    <!-- Page 1: Monitor Dashboard -->
+    <div id="page-monitor">
+      <div class="flex justify-between items-center">
+        <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+          HOST: <span id="comp-name">SYS_PC</span>
+        </h1>
+        <span id="uptime-display"
+          class="bg-[rgba(15,0,0,0.04)] dark:bg-[rgba(255,255,255,0.04)] px-1.5 py-0.5 rounded font-mono font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">UPTIME:
+          --</span>
+      </div>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Telemetry data status loops executing securely.
+      </p>
+
+      <div class="items-start gap-6 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 mt-6">
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] PROCESSOR & MEMORY
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div class="gap-3 grid grid-cols-2">
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] CPU_CORE</div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="cpu-percent">0%</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]" id="cpu-speed">
+                  0.0GHz
+                </div>
+              </div>
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] RAM_SYS</div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="ram-used">0.0GB</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]" id="ram-free">
+                  0.0GB Free
+                </div>
+              </div>
+            </div>
+            <!-- Dynamic Battery Card -->
+            <div id="battery-card"
+              class="hidden bg-[#fdfcfc] dark:bg-[#151414] mt-3 p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] SYSTEM_BATTERY</span>
+                <span id="battery-plugged"
+                  class="bg-green-50 dark:bg-green-950/20 px-1.5 py-0.5 rounded font-bold text-[9px] text-green-700 dark:text-green-400">PLUGGED</span>
+              </div>
+              <div class="flex justify-between items-baseline mt-1.5">
+                <span class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="battery-percent">--%</span>
+                <span class="text-[#9a9898] text-[10px] dark:text-[#6c6c6c]" id="battery-time-left">Remaining --</span>
+              </div>
+            </div>
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] mt-3 p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="mb-1 font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] REAL-TIME TELEMETRY GRAPH
+              </div>
+              <canvas id="telemetry-chart" class="w-full h-[80px]" width="400" height="80"></canvas>
+              <div class="flex justify-between items-center mt-1.5 text-[#9a9898] text-[9px] dark:text-[#6c6c6c]">
+                <span>● CPU LOAD (SOLID)</span>
+                <span>● RAM LOAD (DASHED)</span>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] GRAPHICS PROCESSING UNITS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div class="gap-3 grid grid-cols-2">
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] truncate" id="gpu0-name">
+                  [0] GPU_0
+                </div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="gpu0-load">0%</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]" id="gpu0-temp">
+                  0°C
+                </div>
+              </div>
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] truncate" id="gpu1-name">
+                  [1] GPU_1
+                </div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="gpu1-load">0%</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]" id="gpu1-temp">
+                  0°C
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [-] HARD DISK & WIRELESS CORES
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] divide-y divide-[rgba(15,0,0,0.12)] dark:divide-[rgba(255,255,255,0.08)] text-xs transition-colors duration-300">
+              <div class="flex justify-between items-center p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">DISK_C:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="disk-c-meta">
+                  0.0GB Free / 0.0GB (0%)
+                </span>
+              </div>
+              <div class="flex justify-between items-center p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">DISK_D:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="disk-d-meta">
+                  0.0GB Free / 0.0GB (0%)
+                </span>
+              </div>
+
+              <div class="flex justify-between items-center p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">WIFI_SPEED:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]">
+                  ▲
+                  <span id="net-up" class="font-bold">0 kbps</span>
+                  | ▼
+                  <span id="net-down" class="font-bold">0 kbps</span>
+                </span>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0 mb-8">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [x] SYSTEM HARDWARE PROFILE
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] divide-y divide-[rgba(15,0,0,0.12)] dark:divide-[rgba(255,255,255,0.08)] text-xs transition-colors duration-300">
+              <div class="flex justify-between p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">OS:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="sysinfo-os">Loading...</span>
+              </div>
+              <div class="flex justify-between p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">CPU:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="sysinfo-cpu">Loading...</span>
+              </div>
+              <div class="flex justify-between p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">RAM:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="sysinfo-ram">Loading...</span>
+              </div>
+              <div class="flex justify-between p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">SSD:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="sysinfo-ssd">Loading...</span>
+              </div>
+              <div class="flex justify-between p-3">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">HDD:</span>
+                <span class="text-[#201d1d] dark:text-[#e5e5e5]" id="sysinfo-hdd">Loading...</span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] SYSTEM MEDIA & VOLUME MACROS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="gap-2 grid grid-cols-3">
+                <button onclick="triggerMedia('prev')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [PREV]
+                </button>
+                <button onclick="triggerMedia('play-pause')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [PLAY/PAUSE]
+                </button>
+                <button onclick="triggerMedia('next')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [NEXT]
+                </button>
+              </div>
+              <div class="gap-2 grid grid-cols-3 mt-2">
+                <button onclick="triggerMedia('volume-down')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [VOL-]
+                </button>
+                <button onclick="triggerMedia('volume-mute')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [MUTE]
+                </button>
+                <button onclick="triggerMedia('volume-up')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  [VOL+]
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] VISUAL CAPTURE & REMOTE VIEW
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+            <div
+              class="flex justify-between items-center bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="pr-2 text-[#646262] text-[10px] dark:text-[#a0a0a0] leading-relaxed">
+                Capture a high-definition screenshot of the primary display.
+              </div>
+              <button onclick="captureScreenshot()" id="btn-screenshot"
+                class="bg-[#fdfcfc] hover:bg-[#201d1d] dark:bg-[#151414] dark:hover:bg-[#e5e5e5] px-3.5 py-2 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#201d1d] text-[10px] hover:text-[#fdfcfc] dark:hover:text-[#0f0e0e] dark:text-[#e5e5e5] whitespace-nowrap transition duration-200 cursor-pointer select-none">
+                [SCREENSHOT]
+              </button>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">[x] HEAVY RUNNING
+                DAEMONS</span>
+              <div class="flex gap-1.5">
+                <button id="sort-ram-btn" onclick="setProcessSort('ram')"
+                  class="bg-[#201d1d] dark:bg-[#e5e5e5] px-2 py-0.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded font-bold text-[#fdfcfc] text-[8px] dark:text-[#0f0e0e] transition cursor-pointer select-none">SORT_RAM</button>
+                <button id="sort-cpu-btn" onclick="setProcessSort('cpu')"
+                  class="bg-[#fdfcfc] dark:bg-[#151414] px-2 py-0.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded font-bold text-[#646262] text-[8px] hover:text-[#201d1d] dark:hover:text-[#fdfcfc] dark:text-[#a0a0a0] transition cursor-pointer select-none">SORT_CPU</button>
+              </div>
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-2 w-full h-[1px]"></div>
+
+            <div class="mb-2">
+              <input type="text" id="process-search" oninput="filterProcesses()"
+                placeholder="[SEARCH DAEMON BY NAME...]"
+                class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none w-full font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5] placeholder-[#9a9898] dark:placeholder-[#6c6c6c]" />
+            </div>
+
+            <div id="process-list"
+              class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] divide-y divide-[rgba(15,0,0,0.12)] dark:divide-[rgba(255,255,255,0.08)]">
+              <div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">
+                Mapping logs...
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Page 2: AirDrop & Network Toolbox -->
+    <div id="page-tools" class="hidden">
+      <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+        TOOLBOX:
+        <span class="font-normal text-[#646262] dark:text-[#a0a0a0]" id="comp-name-tools">SYS_PC</span>
+      </h1>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Local Wi-Fi data transfers and real-time connectivity metrics.
+      </p>
+
+      <div class="items-start gap-6 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 mt-6">
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] LOCAL WI-FI DROPER (AIRDROP)
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] hover:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:hover:border-[#e5e5e5] rounded-[4px] text-center transition duration-200 cursor-pointer select-none"
+              id="drop-zone">
+              <div class="flex flex-col justify-center items-center py-4">
+                <div class="mb-2 font-bold text-[#201d1d] dark:text-[#e5e5e5] text-2xl">▲</div>
+                <div class="font-bold text-[#201d1d] dark:text-[#e5e5e5] text-xs">DRAG & DROP FILE HERE</div>
+                <div class="mt-1 text-[#646262] text-[10px] dark:text-[#a0a0a0]">OR CLICK TO SELECT FROM SYSTEM</div>
+                <input type="file" id="airdrop-file" class="hidden" />
+              </div>
+
+              <!-- Upload Status Progress -->
+              <div id="upload-status"
+                class="hidden mt-3 pt-3 border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.05)] border-t text-left">
+                <div class="flex justify-between items-center text-xs">
+                  <span id="upload-filename"
+                    class="max-w-[200px] font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate">file.txt</span>
+                  <span id="upload-progress-percent" class="font-bold text-[#646262] dark:text-[#a0a0a0]">0%</span>
+                </div>
+                <div
+                  class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.08)] mt-1.5 rounded-full w-full h-[3px] overflow-hidden">
+                  <div id="upload-progress-bar"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] w-0 h-full transition-all duration-100"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [x] RECENTLY RECEIVED FILES
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+            <div id="upload-history"
+              class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] divide-y divide-[rgba(15,0,0,0.12)] dark:divide-[rgba(255,255,255,0.08)]">
+              <div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">No uploads logged.</div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [~] MASTER VOLUME SLIDER
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] MASTER_VOLUME</span>
+                <span id="volume-level" class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs">50%</span>
+              </div>
+              <input type="range" id="volume-slider" min="0" max="100" step="1" value="50"
+                oninput="updateVolumeLabel(this.value)" onchange="sendVolume(this.value)"
+                class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.08)] rounded-lg w-full h-1 accent-[#201d1d] dark:accent-[#e5e5e5] appearance-none cursor-pointer" />
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] WAKE ON LAN BROADCASTER
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="space-y-3 bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">MAC ADDRESS</span>
+                <input type="text" id="wol-mac" placeholder="[e.g. AA:BB:CC:DD:EE:FF]"
+                  class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+              </div>
+              <div class="flex gap-2">
+                <div class="flex flex-col flex-1 gap-1.5">
+                  <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">BROADCAST IP</span>
+                  <input type="text" id="wol-ip" value="255.255.255.255"
+                    class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                </div>
+                <div class="flex flex-col gap-1.5 w-24">
+                  <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">PORT</span>
+                  <input type="number" id="wol-port" value="9"
+                    class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                </div>
+              </div>
+              <button onclick="triggerWOL()"
+                class="bg-[#fdfcfc] hover:bg-[#201d1d] dark:bg-[#151414] dark:hover:bg-[#e5e5e5] py-2 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] w-full font-bold text-[#201d1d] hover:text-[#fdfcfc] dark:hover:text-[#0f0e0e] dark:text-[#e5e5e5] text-xs transition duration-200 cursor-pointer select-none">
+                [BROADCAST MAGIC PACKET]
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] LATENCY DIAGNOSTICS & PING
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div class="gap-3 grid grid-cols-2">
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] GATEWAY_PING</div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="ping-gateway">-- ms</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] truncate" id="ping-gateway-ip">0.0.0.0
+                </div>
+              </div>
+              <div
+                class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] WAN_PING (8.8.8.8)</div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="ping-internet">-- ms</div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] truncate">GOOGLE DNS</div>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [-] SYSTEM SPEEDMETERS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="flex justify-between items-center gap-3 bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[x] WAN_DOWNLINK</div>
+                <div class="mt-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl" id="speed-down">0.00 <span
+                    class="font-normal text-[#646262] dark:text-[#a0a0a0] text-xs">Mbps</span></div>
+                <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] truncate" id="speed-meta">On-demand
+                  test via CDN</div>
+              </div>
+              <button id="btn-speedtest" onclick="runSpeedTest()"
+                class="bg-[#fdfcfc] hover:bg-[#201d1d] dark:bg-[#151414] dark:hover:bg-[#e5e5e5] px-3.5 py-2 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#201d1d] hover:text-[#fdfcfc] dark:hover:text-[#0f0e0e] dark:text-[#e5e5e5] text-xs whitespace-nowrap transition duration-200 cursor-pointer select-none">
+                [RUN TEST]
+              </button>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] REMOTE APP LAUNCHER
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="gap-2 grid grid-cols-3">
+                <button onclick="launchApp('steam')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  STEAM
+                </button>
+                <button onclick="launchApp('discord')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  DISCORD
+                </button>
+                <button onclick="launchApp('chrome')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  CHROME
+                </button>
+                <button onclick="launchApp('spotify')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  SPOTIFY
+                </button>
+                <button onclick="launchApp('task_manager')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  TASK MGR
+                </button>
+                <button onclick="launchApp('explorer')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                  EXPLORER
+                </button>
+              </div>
+              <!-- Custom run -->
+              <div class="flex gap-2 mt-3">
+                <input type="text" id="custom-app-path" placeholder="[CUSTOM EXE PATH...]"
+                  class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                <button onclick="launchCustomApp()"
+                  class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-3 py-1.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[10px] dark:text-[#0f0e0e] transition cursor-pointer">
+                  [RUN]
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] WEB URLS & TOAST NOTIFICATIONS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="space-y-4 bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <!-- Open URL -->
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">OPEN WEB LINK ON PC</span>
+                <div class="flex gap-2">
+                  <input type="text" id="open-url-input" placeholder="[https://...]"
+                    class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                  <button onclick="triggerOpenURL()"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-3.5 py-1.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[10px] dark:text-[#0f0e0e] transition cursor-pointer">
+                    [LAUNCH]
+                  </button>
+                </div>
+              </div>
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+              <!-- Push Toast -->
+              <div class="flex flex-col gap-1.5">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">SEND PC TOAST NOTIFICATION</span>
+                <input type="text" id="toast-title" placeholder="[TITLE (e.g. Alert)]"
+                  class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                <div class="flex gap-2">
+                  <input type="text" id="toast-message" placeholder="[NOTIFICATION MESSAGE...]"
+                    class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                  <button onclick="triggerToast()"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-3.5 py-1.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[10px] dark:text-[#0f0e0e] transition cursor-pointer">
+                    [SEND]
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0 mb-8">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] AUDIO SOUND MATRIX
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div class="gap-2 grid grid-cols-2">
+                <button onclick="playSound('alarm')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-2 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  🔔 ALARM
+                </button>
+                <button onclick="playSound('notification')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-2 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  💬 NOTIFY
+                </button>
+                <button onclick="playSound('doorbell')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-2 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  🚪 DOORBELL
+                </button>
+                <button onclick="playSound('ringtone')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-2 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  📞 RINGTONE
+                </button>
+              </div>
+              <!-- Custom sound path -->
+              <div class="flex gap-2 mt-3">
+                <input type="text" id="custom-sound-path" placeholder="[CUSTOM WAV PATH...]"
+                  class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                <button onclick="playCustomSound()"
+                  class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-3 py-1.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[10px] dark:text-[#0f0e0e] transition cursor-pointer">
+                  [PLAY]
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Page 3: Files -->
+    <div id="page-files" class="hidden">
+      <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+        FILES:
+      </h1>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Browse host storage directories.
+      </p>
+
+      <div class="items-start gap-6 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 mt-6">
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] STORAGE DIRECTORY BROWSER
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] transition-colors duration-300">
+              <div
+                class="flex justify-between items-center gap-2 bg-[rgba(15,0,0,0.04)] dark:bg-[rgba(255,255,255,0.04)] mb-3 p-2 rounded overflow-x-auto font-mono text-[10px]">
+                <span class="font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate"
+                  id="explorer-current-path">Loading...</span>
+                <button onclick="goParentDir()" id="explorer-parent-btn"
+                  class="hidden bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-0.5 border border-[rgba(15,0,0,0.15)] dark:border-[rgba(255,255,255,0.15)] rounded text-[#201d1d] dark:text-[#e5e5e5] whitespace-nowrap cursor-pointer">
+                  [.. UP]
+                </button>
+              </div>
+
+              <!-- List of files & directories -->
+              <div id="explorer-list"
+                class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] rounded divide-y divide-[rgba(15,0,0,0.06)] dark:divide-[rgba(255,255,255,0.06)] max-h-[300px] overflow-y-auto">
+                <div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">Loading directory...</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] QUICK MEDIA ACCESS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+            <div class="mb-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Browse and download photos, videos, and
+              archives directly from your host PC.</div>
+
+            <!-- Photos -->
+            <div class="mb-3">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] PHOTOS</span>
+                <button onclick="fetchMediaFiles('photos')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-0.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[9px] dark:text-[#a0a0a0] transition cursor-pointer">[SCAN]</button>
+              </div>
+              <div id="media-photos-list"
+                class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] rounded divide-y divide-[rgba(15,0,0,0.06)] dark:divide-[rgba(255,255,255,0.06)] max-h-[200px] overflow-y-auto">
+                <div class="p-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">Press [SCAN] to load.</div>
+              </div>
+            </div>
+
+            <!-- Videos -->
+            <div class="mb-3">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] VIDEOS</span>
+                <button onclick="fetchMediaFiles('videos')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-0.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[9px] dark:text-[#a0a0a0] transition cursor-pointer">[SCAN]</button>
+              </div>
+              <div id="media-videos-list"
+                class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] rounded divide-y divide-[rgba(15,0,0,0.06)] dark:divide-[rgba(255,255,255,0.06)] max-h-[200px] overflow-y-auto">
+                <div class="p-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">Press [SCAN] to load.</div>
+              </div>
+            </div>
+
+            <!-- Archives / ZIP -->
+            <div class="mb-3">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] ARCHIVES &amp; ZIP</span>
+                <button onclick="fetchMediaFiles('archives')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-0.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[9px] dark:text-[#a0a0a0] transition cursor-pointer">[SCAN]</button>
+              </div>
+              <div id="media-archives-list"
+                class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.08)] rounded divide-y divide-[rgba(15,0,0,0.06)] dark:divide-[rgba(255,255,255,0.06)] max-h-[200px] overflow-y-auto">
+                <div class="p-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">Press [SCAN] to load.</div>
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Page 4: Settings -->
+    <div id="page-settings" class="hidden">
+      <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+        SETTINGS
+      </h1>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Configure application interface scale, themes, and network connection ports.
+      </p>
+
+      <div class="items-start gap-6 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 mt-6">
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] CONSOLE CONFIGURATION
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="space-y-4 bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] text-xs transition-colors duration-300">
+              <!-- Net Port Option -->
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">NET_PORT:</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="setting-port" value="5050"
+                    class="bg-[#fdfcfc] dark:bg-[#151414] px-1 py-0.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded focus:outline-none w-16 font-mono font-bold text-[#201d1d] dark:text-[#e5e5e5] text-center" />
+                  <button onclick="savePortSetting()"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-2 py-0.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded font-bold text-[#fdfcfc] text-[9px] dark:text-[#0f0e0e] transition">SAVE</button>
+                </div>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- Text Size Slider -->
+              <div class="flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">TEXT SCALE:</span>
+                  <span id="text-size-val" class="font-mono font-bold text-[#201d1d] dark:text-[#e5e5e5]">16px</span>
+                </div>
+                <input type="range" id="setting-text-size" min="12" max="24" step="1" value="16"
+                  oninput="changeTextSize(this.value)"
+                  class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.08)] rounded-lg w-full h-1 accent-[#201d1d] dark:accent-[#e5e5e5] appearance-none cursor-pointer" />
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- Dark Mode Switch -->
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">DARK THEME:</span>
+                <button id="btn-dark-mode" onclick="toggleDarkModeSetting()"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-3 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  OFF
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [~] SERVER SELF-CONSUMPTION
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] text-xs transition-colors duration-300">
+              <div class="mb-3 text-[#646262] text-[10px] dark:text-[#a0a0a0]">Live overhead of the BRAINDANCE. server
+                process — extremely lightweight by design.</div>
+
+              <!-- CPU card -->
+              <div
+                class="bg-[rgba(15,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)] mb-3 p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px]">
+                <div class="flex justify-between items-center mb-1">
+                  <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] CPU — PROCESS LOAD</div>
+                  <div class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-sm" id="srv-cpu">--%</div>
+                </div>
+                <!-- bar: server vs system -->
+                <div
+                  class="bg-[rgba(15,0,0,0.06)] dark:bg-[rgba(255,255,255,0.06)] mb-1 rounded-full w-full h-[5px] overflow-hidden">
+                  <div id="srv-cpu-bar"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] rounded-full h-full transition-all duration-500"
+                    style="width:0%"></div>
+                </div>
+                <div class="flex justify-between text-[#9a9898] text-[9px] dark:text-[#6c6c6c]">
+                  <span>server process only</span>
+                  <span id="srv-cpu-vs">vs. system: --% total</span>
+                </div>
+              </div>
+
+              <!-- RAM card -->
+              <div
+                class="bg-[rgba(15,0,0,0.02)] dark:bg-[rgba(255,255,255,0.02)] mb-3 p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px]">
+                <div class="flex justify-between items-center mb-1">
+                  <div class="font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0]">[~] MEMORY — RESIDENT</div>
+                  <div class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-sm" id="srv-ram">-- MB</div>
+                </div>
+                <div
+                  class="bg-[rgba(15,0,0,0.06)] dark:bg-[rgba(255,255,255,0.06)] mb-1 rounded-full w-full h-[5px] overflow-hidden">
+                  <div id="srv-ram-bar"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] rounded-full h-full transition-all duration-500"
+                    style="width:0%"></div>
+                </div>
+                <div class="flex justify-between text-[#9a9898] text-[9px] dark:text-[#6c6c6c]">
+                  <span>server process only</span>
+                  <span id="srv-ram-vs">of total system RAM</span>
+                </div>
+              </div>
+
+              <!-- context note -->
+              <div
+                class="bg-[rgba(15,0,0,0.03)] dark:bg-[rgba(255,255,255,0.03)] mb-3 p-2 rounded text-[#9a9898] text-[9px] dark:text-[#6c6c6c] leading-relaxed">
+                ℹ︎ A typical browser tab uses 5–15× more RAM. Chrome's idle footprint alone is &gt;200 MB.
+                BRAINDANCE. is designed to stay under 80 MB and &lt;1% CPU at idle.
+              </div>
+
+              <!-- PID and Threads row -->
+              <div class="flex gap-3">
+                <div
+                  class="flex flex-1 justify-between items-center p-2 border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.06)] rounded text-[10px]">
+                  <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">PROCESS ID</span>
+                  <span class="font-mono font-bold text-[#201d1d] dark:text-[#e5e5e5]" id="srv-pid">----</span>
+                </div>
+                <div
+                  class="flex flex-1 justify-between items-center p-2 border border-[rgba(15,0,0,0.08)] dark:border-[rgba(255,255,255,0.06)] rounded text-[10px]">
+                  <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">THREADS</span>
+                  <span class="font-mono font-bold text-[#201d1d] dark:text-[#e5e5e5]" id="srv-threads">--</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0 mb-8">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] REMOTE SHELL & SECURITY KEY
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="space-y-4 bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] text-xs transition-colors duration-300">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">REMOTE TERMINAL RUNNER:</span>
+                  <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Toggle arbitrary cmd command
+                    execution.</div>
+                </div>
+                <button id="btn-shell-toggle" onclick="toggleShellSetting()"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-3 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition cursor-pointer select-none">
+                  OFF
+                </button>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-bold text-[#646262] dark:text-[#a0a0a0]">AUTHORIZATION BEARER TOKEN:</span>
+                <div class="flex gap-2">
+                  <input type="text" id="setting-auth-token" placeholder="[Bearer token secret...]"
+                    class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+                  <button onclick="saveAuthToken()"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] hover:opacity-90 px-3 py-1.5 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[10px] dark:text-[#0f0e0e] transition cursor-pointer">
+                    SAVE
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-6">
+          <section class="mt-0 mb-8">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [-] AUTOMATION_TRIGGERS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="space-y-5 bg-[#fdfcfc] dark:bg-[#151414] p-4 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] text-xs transition-colors duration-300">
+
+              <!-- POST-EXECUTION SHUTDOWN TRIGGER -->
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <div class="font-bold text-[#646262] dark:text-[#a0a0a0]">POST-EXECUTION SHUTDOWN</div>
+                    <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] leading-relaxed">Auto-shutdown on
+                      process exit or after a timer.</div>
+                  </div>
+                  <!-- Toggle button -->
+                  <button id="btn-shutdown-watch" onclick="toggleShutdownWatch()"
+                    class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-3 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] whitespace-nowrap transition cursor-pointer select-none">
+                    OFF
+                  </button>
+                </div>
+
+                <!-- Mode selector tabs -->
+                <div class="flex gap-1 mb-2">
+                  <button id="watch-mode-process" onclick="setWatchMode('process')"
+                    class="bg-[#201d1d] dark:bg-[#e5e5e5] px-2.5 py-1 border border-[#201d1d] dark:border-[#e5e5e5] rounded-[4px] font-bold text-[#fdfcfc] text-[9px] dark:text-[#0f0e0e] transition cursor-pointer select-none">[PROCESS]</button>
+                  <button id="watch-mode-timer" onclick="setWatchMode('timer')"
+                    class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[9px] hover:text-[#201d1d] dark:hover:text-[#fdfcfc] dark:text-[#a0a0a0] transition cursor-pointer select-none">[TIMER]</button>
+                </div>
+
+                <!-- Process target input (shown in process mode) -->
+                <div id="watch-input-process" class="flex items-center gap-2">
+                  <input type="text" id="shutdown-watch-target" placeholder="[PROCESS NAME OR PID...]"
+                    class="flex-1 bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5] placeholder-[#9a9898] dark:placeholder-[#6c6c6c]" />
+                </div>
+
+                <!-- Timer input (hidden by default) -->
+                <div id="watch-input-timer" class="hidden flex items-center gap-2">
+                  <input type="number" id="shutdown-timer-minutes" min="1" max="999" value="60"
+                    class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-1.5 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none w-20 font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center" />
+                  <span class="font-mono text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">minutes</span>
+                </div>
+
+                <!-- Live status / countdown line -->
+                <div id="shutdown-watch-status"
+                  class="hidden mt-2 font-mono text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">
+                  &gt; IDLE
+                </div>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- DISPLAY SLEEP -->
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="font-bold text-[#646262] dark:text-[#a0a0a0]">DISPLAY SLEEP</div>
+                  <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Instantly power-off all monitors.
+                  </div>
+                </div>
+                <button id="btn-display-sleep" onclick="triggerDisplaySleep()"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-3 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] whitespace-nowrap transition cursor-pointer select-none">
+                  [SLEEP]
+                </button>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- SLEEP PC -->
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="font-bold text-[#646262] dark:text-[#a0a0a0]">SLEEP PC</div>
+                  <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Suspend the host system into sleep
+                    state.</div>
+                </div>
+                <button id="btn-settings-sleep-pc" onclick="runMacro('sleep')"
+                  class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-3 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] whitespace-nowrap transition cursor-pointer select-none">
+                  [SLEEP_PC]
+                </button>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- POWER OFF (danger) -->
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="font-bold text-red-600 dark:text-red-400">POWER OFF</div>
+                  <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Clean system shutdown.
+                    Irreversible.</div>
+                </div>
+                <button id="btn-settings-power-off" onclick="runMacro('power-off')"
+                  class="bg-red-50 hover:bg-red-100 active:bg-red-200 dark:bg-red-950/30 dark:hover:bg-red-900/40 px-3 py-1 border border-red-300 dark:border-red-800 rounded-[4px] font-bold text-[10px] text-red-700 dark:text-red-400 whitespace-nowrap transition cursor-pointer select-none">
+                  [POWER_OFF]
+                </button>
+              </div>
+
+              <div class="bg-[rgba(15,0,0,0.08)] dark:bg-[rgba(255,255,255,0.05)] w-full h-[1px]"></div>
+
+              <!-- RESTART PC (danger) -->
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="font-bold text-red-600 dark:text-red-400">RESTART PC</div>
+                  <div class="mt-0.5 text-[#9a9898] text-[10px] dark:text-[#6c6c6c]">Clean system restart. Irreversible.
+                  </div>
+                </div>
+                <button id="btn-settings-restart-pc" onclick="runMacro('restart')"
+                  class="bg-red-50 hover:bg-red-100 active:bg-red-200 dark:bg-red-950/30 dark:hover:bg-red-900/40 px-3 py-1 border border-red-300 dark:border-red-800 rounded-[4px] font-bold text-[10px] text-red-700 dark:text-red-400 whitespace-nowrap transition cursor-pointer select-none">
+                  [RESTART_PC]
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] SYSTEM STARTUP PROGRAMS
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div id="startup-list"
+              class="bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] divide-y divide-[rgba(15,0,0,0.12)] dark:divide-[rgba(255,255,255,0.08)] max-h-[300px] overflow-y-auto transition-colors duration-300">
+              <div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">Querying startup registry...</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Page 4: Controls (Touchpad, Keyboard, Terminal) -->
+    <div id="page-controls" class="hidden">
+      <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+        REMOTE INPUT:
+      </h1>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Use your device as a touchpad, keyboard, and command terminal.
+      </p>
+
+      <div class="items-start gap-6 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 mt-6">
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] TOUCHPAD CONTROLLER
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div class="flex gap-2">
+              <!-- Touchpad drag area -->
+              <div id="touchpad-area"
+                class="flex flex-1 justify-center items-center bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] h-[250px] touch-none cursor-crosshair select-none"
+                style="touch-action: none;">
+                <span class="px-4 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">DRAG TO MOVE CURSOR</span>
+              </div>
+              <!-- Scroll strip -->
+              <div id="scroll-strip"
+                class="flex justify-center items-center bg-[#fdfcfc] dark:bg-[#151414] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] w-12 h-[250px] touch-none cursor-ns-resize select-none"
+                style="touch-action: none;">
+                <span
+                  class="font-bold text-[#9a9898] text-[8px] dark:text-[#6c6c6c] text-center tracking-widest [writing-mode:vertical-lr]">SCROLL_STRIP</span>
+              </div>
+            </div>
+
+            <div class="gap-2 grid grid-cols-2 mt-2">
+              <button id="mouse-left-click" onclick="clickMouse('left')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                [LEFT_CLICK]
+              </button>
+              <button id="mouse-right-click" onclick="clickMouse('right')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] text-center transition cursor-pointer select-none">
+                [RIGHT_CLICK]
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-6">
+          <section class="mt-0">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [+] KEYBOARD INPUT
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <input type="text" id="keyboard-input" placeholder="[TYPE HERE → SENDS TO PC...]"
+              class="bg-[#fdfcfc] dark:bg-[#151414] px-2.5 py-2 border border-[rgba(15,0,0,0.12)] focus:border-[#201d1d] dark:border-[rgba(255,255,255,0.08)] dark:focus:border-[#e5e5e5] rounded-[4px] focus:outline-none w-full font-mono text-[#201d1d] text-[10px] dark:text-[#e5e5e5]" />
+
+            <!-- Special keys grid -->
+            <div class="gap-1.5 grid grid-cols-4 mt-2">
+              <button onclick="sendKey('esc')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[ESC]</button>
+              <button onclick="sendKey('tab')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[TAB]</button>
+              <button onclick="sendKey('enter')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[ENTER]</button>
+              <button onclick="sendKey('del')"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[DEL]</button>
+              <button onclick="sendCombo(['ctrl', 'c'])"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[CTRL+C]</button>
+              <button onclick="sendCombo(['ctrl', 'v'])"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[CTRL+V]</button>
+              <button onclick="sendCombo(['ctrl', 'z'])"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[CTRL+Z]</button>
+              <button onclick="sendCombo(['alt', 'tab'])"
+                class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1.5 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[9px] text-center transition cursor-pointer select-none">[ALT+TAB]</button>
+            </div>
+          </section>
+          <section class="mt-0 mb-8">
+            <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+              [x] REMOTE TERMINAL
+            </div>
+            <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+            <div
+              class="bg-[#0f0e0e] shadow-inner p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px]">
+              <div id="terminal-output"
+                class="mb-2 h-[200px] overflow-y-auto font-mono text-[#39ff14] text-[10px] leading-relaxed scrollbar-thin">
+                <div class="text-[#646262]">BRAINDANCE REMOTE SHELL v1.0</div>
+                <div class="text-[#646262]">Type a command and press Enter.</div>
+                <div class="text-[#646262]">---</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[#39ff14] text-[10px]">&gt;</span>
+                <input type="text" id="terminal-input"
+                  class="flex-1 bg-transparent py-0.5 border-[rgba(57,255,20,0.3)] focus:border-[#39ff14] border-b focus:outline-none font-mono text-[#39ff14] text-[10px]"
+                  placeholder="enter command..." />
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Page 5: Action Logs -->
+    <div id="page-logs" class="hidden">
+      <h1 class="font-bold text-[#201d1d] dark:text-[#fdfcfc] text-2xl tracking-tight">
+        SYSTEM LOGS:
+      </h1>
+      <p class="mt-1 text-[#646262] dark:text-[#a0a0a0] text-xs">
+        Action logs generated by connected sessions and automation events.
+      </p>
+
+      <section class="mt-8 mb-8">
+        <div class="mb-1 font-bold text-[#201d1d] dark:text-[#fdfcfc] text-xs tracking-wider">
+          [x] AUDIT LOG RECORDS
+        </div>
+        <div class="bg-[rgba(15,0,0,0.12)] dark:bg-[rgba(255,255,255,0.08)] mb-3 w-full h-[1px]"></div>
+
+        <div id="event-log"
+          class="space-y-1 bg-[#0f0e0e] p-3 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] max-h-[450px] overflow-y-auto font-mono text-[#a0a0a0] text-[9px] leading-relaxed scrollbar-thin">
+          <div class="py-4 text-[#6c6c6c] text-center">Querying log streams...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Persistent settings logic
+    let currentPort = localStorage.getItem("net_port") || "5050";
+    let currentTextSize = localStorage.getItem("text_size") || "16";
+    let isDarkMode = localStorage.getItem("dark_mode") === "true";
+
+    const PC_IP = window.location.hostname || "192.168.100.6";
+    let API_BASE = `http://${PC_IP}:${currentPort}`;
+
+    // General apiCall Helper
+    async function apiCall(endpoint, method = "GET", body = null) {
+      const token = localStorage.getItem("auth_token") || "";
+      const headers = {};
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+
+      const options = {
+        method: method,
+        headers: headers
+      };
+
+      if (body !== null) {
+        headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+      }
+
+      return fetch(`${API_BASE}${endpoint}`, options);
+    }
+
+    function applySettings() {
+      // Apply port input value
+      const portInput = document.getElementById("setting-port");
+      if (portInput) portInput.value = currentPort;
+
+      // Apply text scale
+      document.documentElement.style.fontSize = `${currentTextSize}px`;
+      const sizeValEl = document.getElementById("text-size-val");
+      if (sizeValEl) sizeValEl.innerText = `${currentTextSize}px`;
+      const sizeSlider = document.getElementById("setting-text-size");
+      if (sizeSlider) sizeSlider.value = currentTextSize;
+
+      // Apply dark mode
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      const darkBtn = document.getElementById("btn-dark-mode");
+      if (darkBtn) {
+        if (isDarkMode) {
+          darkBtn.innerText = "ON";
+          darkBtn.className = "text-[10px] font-bold border border-[#201d1d] dark:border-[#e5e5e5] px-3 py-1 rounded-[4px] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition cursor-pointer select-none";
+        } else {
+          darkBtn.innerText = "OFF";
+          darkBtn.className = "text-[10px] font-bold border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] px-3 py-1 rounded-[4px] bg-[#fdfcfc] dark:bg-[#151414] text-[#201d1d] dark:text-[#e5e5e5] hover:bg-[#f1eeee] dark:hover:bg-[#201e1e] transition cursor-pointer select-none";
+        }
+      }
+      // Re-draw telemetry chart with new theme colors
+      drawChart();
+    }
+
+    function changeTextSize(val) {
+      currentTextSize = val;
+      localStorage.setItem("text_size", val);
+      document.documentElement.style.fontSize = `${val}px`;
+      const sizeValEl = document.getElementById("text-size-val");
+      if (sizeValEl) sizeValEl.innerText = `${val}px`;
+    }
+
+    function toggleDarkModeSetting() {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem("dark_mode", isDarkMode);
+      applySettings();
+    }
+
+    function savePortSetting() {
+      const portInput = document.getElementById("setting-port");
+      if (portInput && portInput.value) {
+        const newPort = portInput.value.trim();
+        localStorage.setItem("net_port", newPort);
+        currentPort = newPort;
+        API_BASE = `http://${PC_IP}:${newPort}`;
+        showConsoleLog(`> PORT: Saved Port ${newPort}. Reconnecting...`);
+        fetchMetrics();
+      }
+    }
+
+    // --- AUTOMATION TRIGGERS ---
+    let shutdownWatchActive = false;
+    let shutdownWatchMode = 'process'; // 'process' | 'timer'
+    let timerCountdownId = null;      // setInterval for the countdown display
+
+    function setWatchMode(mode) {
+      if (shutdownWatchActive) return; // lock mode while armed
+      shutdownWatchMode = mode;
+      const btnP = document.getElementById('watch-mode-process');
+      const btnT = document.getElementById('watch-mode-timer');
+      const inpP = document.getElementById('watch-input-process');
+      const inpT = document.getElementById('watch-input-timer');
+      const active = 'text-[9px] font-bold px-2.5 py-1 rounded-[4px] border border-[#201d1d] dark:border-[#e5e5e5] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] cursor-pointer select-none transition';
+      const inactive = 'text-[9px] font-bold px-2.5 py-1 rounded-[4px] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] bg-[#fdfcfc] dark:bg-[#151414] text-[#646262] dark:text-[#a0a0a0] hover:text-[#201d1d] dark:hover:text-[#fdfcfc] cursor-pointer select-none transition';
+      if (mode === 'process') {
+        btnP.className = active; btnT.className = inactive;
+        inpP.classList.remove('hidden'); inpT.classList.add('hidden');
+      } else {
+        btnT.className = active; btnP.className = inactive;
+        inpT.classList.remove('hidden'); inpP.classList.add('hidden');
+      }
+    }
+
+    async function toggleShutdownWatch() {
+      const btn = document.getElementById('btn-shutdown-watch');
+      const inputP = document.getElementById('shutdown-watch-target');
+      const inputT = document.getElementById('shutdown-timer-minutes');
+      const status = document.getElementById('shutdown-watch-status');
+      const offCls = "text-[10px] font-bold border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] px-3 py-1 rounded-[4px] bg-[#fdfcfc] dark:bg-[#151414] text-[#201d1d] dark:text-[#e5e5e5] hover:bg-[#f1eeee] dark:hover:bg-[#201e1e] transition cursor-pointer select-none whitespace-nowrap";
+      const onCls = "text-[10px] font-bold border border-[#201d1d] dark:border-[#e5e5e5] px-3 py-1 rounded-[4px] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition cursor-pointer select-none whitespace-nowrap";
+
+      if (shutdownWatchActive) {
+        // Disarm
+        if (timerCountdownId) { clearInterval(timerCountdownId); timerCountdownId = null; }
+        try {
+          await apiCall("/api/macro/shutdown-watch", "POST", { action: 'stop' });
+        } catch (_) { }
+        shutdownWatchActive = false;
+        btn.innerText = 'OFF'; btn.className = offCls;
+        inputP.disabled = false; inputT.disabled = false;
+        status.classList.add('hidden');
+        showConsoleLog('> SHUTDOWN_WATCH: Watcher cancelled.');
+        return;
+      }
+
+      // ARM — process mode
+      if (shutdownWatchMode === 'process') {
+        const target = inputP.value.trim();
+        if (!target) { showConsoleLog('> SHUTDOWN_WATCH: Enter a process name or PID.', true); inputP.focus(); return; }
+        try {
+          const res = await apiCall("/api/macro/shutdown-watch", "POST", { action: 'start', target: target });
+          const data = await res.json();
+          if (res.ok) {
+            shutdownWatchActive = true;
+            btn.innerText = 'ON'; btn.className = onCls;
+            inputP.disabled = true;
+            status.textContent = `> WATCHING: ${target} — shutdown on exit`;
+            status.classList.remove('hidden');
+            showConsoleLog(`> SHUTDOWN_WATCH: Armed for "${target}".`);
+          } else {
+            showConsoleLog(`> SHUTDOWN_WATCH ERROR: ${data.message}`, true);
+          }
+        } catch (err) { showConsoleLog('> SHUTDOWN_WATCH FAIL: Link offline.', true); }
+        return;
+      }
+
+      // ARM — timer mode
+      const mins = parseInt(inputT.value, 10);
+      if (!mins || mins < 1) { showConsoleLog('> SHUTDOWN_WATCH: Enter a valid number of minutes.', true); inputT.focus(); return; }
+      try {
+        const res = await apiCall("/api/macro/shutdown-watch", "POST", { action: 'start', target: `__timer__${mins}` });
+        const data = await res.json();
+        if (res.ok) {
+          shutdownWatchActive = true;
+          btn.innerText = 'ON'; btn.className = onCls;
+          inputT.disabled = true;
+          // Countdown display
+          let remaining = mins * 60;
+          function fmtTime(s) {
+            const m = Math.floor(s / 60), sec = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+          }
+          status.textContent = `> TIMER: shutdown in ${fmtTime(remaining)}`;
+          status.classList.remove('hidden');
+          timerCountdownId = setInterval(() => {
+            remaining--;
+            if (remaining <= 0) {
+              clearInterval(timerCountdownId); timerCountdownId = null;
+              status.textContent = '> SHUTDOWN TRIGGERED';
+            } else {
+              status.textContent = `> TIMER: shutdown in ${fmtTime(remaining)}`;
+            }
+          }, 1000);
+          showConsoleLog(`> SHUTDOWN_WATCH: Timer armed — ${mins} min.`);
+        } else {
+          showConsoleLog(`> SHUTDOWN_WATCH ERROR: ${data.message}`, true);
+        }
+      } catch (err) { showConsoleLog('> SHUTDOWN_WATCH FAIL: Link offline.', true); }
+    }
+
+    async function triggerDisplaySleep() {
+      const btn = document.getElementById('btn-display-sleep');
+      btn.innerText = '[...]'; btn.disabled = true;
+      try {
+        const res = await apiCall("/api/macro/display-sleep", 'POST');
+        const data = await res.json();
+        showConsoleLog(res.ok ? '> DISPLAY: Sleep signal sent.' : `> DISPLAY ERROR: ${data.message}`, !res.ok);
+      } catch (err) {
+        showConsoleLog('> DISPLAY FAIL: Link offline.', true);
+      } finally {
+        setTimeout(() => { btn.innerText = '[SLEEP]'; btn.disabled = false; }, 1200);
+      }
+    }
+
+    // Page switching logic
+    function switchPage(page) {
+      const pageMonitor = document.getElementById("page-monitor");
+      const pageTools = document.getElementById("page-tools");
+      const pageFiles = document.getElementById("page-files");
+      const pageSettings = document.getElementById("page-settings");
+      const pageControls = document.getElementById("page-controls");
+      const pageLogs = document.getElementById("page-logs");
+
+      const btnMonitor = document.getElementById("tab-monitor-btn");
+      const btnTools = document.getElementById("tab-tools-btn");
+      const btnFiles = document.getElementById("tab-files-btn");
+      const btnControls = document.getElementById("tab-controls-btn");
+
+      const btnHeaderSettings = document.getElementById("header-settings-btn");
+      const btnHeaderLogs = document.getElementById("header-logs-btn");
+
+      // Hide all pages
+      if (pageMonitor) pageMonitor.classList.add("hidden");
+      if (pageTools) pageTools.classList.add("hidden");
+      if (pageFiles) pageFiles.classList.add("hidden");
+      if (pageSettings) pageSettings.classList.add("hidden");
+      if (pageControls) pageControls.classList.add("hidden");
+      if (pageLogs) pageLogs.classList.add("hidden");
+
+      // --- Animated nav pill state swap ---
+      function setNavActive(btn) {
+        if (!btn) return;
+        btn.classList.remove('nav-active');
+        btn.classList.add('nav-inactive');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            btn.classList.remove('nav-inactive');
+            btn.classList.add('nav-active');
+          });
+        });
+      }
+
+      const headerInactiveClass = "text-[10px] font-bold text-[#646262] dark:text-[#a0a0a0] border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] px-2 py-1 rounded-[4px] bg-[#fdfcfc] dark:bg-[#151414] hover:bg-[#f1eeee] dark:hover:bg-[#201e1e] active:bg-[#e9e6e6] dark:active:bg-[#2a2727] transition select-none cursor-pointer";
+      const headerActiveClass = "text-[10px] font-bold text-[#fdfcfc] dark:text-[#0f0e0e] border border-[#201d1d] dark:border-[#e5e5e5] px-2 py-1 rounded-[4px] bg-[#201d1d] dark:bg-[#e5e5e5] transition select-none cursor-pointer";
+
+      // All bottom nav tabs go inactive first
+      [btnMonitor, btnTools, btnFiles, btnControls].forEach(b => {
+        if (b) {
+          b.classList.remove('nav-active');
+          b.classList.add('nav-inactive');
+        }
+      });
+      if (btnHeaderSettings) btnHeaderSettings.className = headerInactiveClass;
+      if (btnHeaderLogs) btnHeaderLogs.className = headerInactiveClass;
+
+      if (page === "monitor") {
+        if (pageMonitor) pageMonitor.classList.remove("hidden");
+        setNavActive(btnMonitor);
+      } else if (page === "tools") {
+        if (pageTools) pageTools.classList.remove("hidden");
+        setNavActive(btnTools);
+        fetchNetworkPing();
+        fetchRecentUploads();
+      } else if (page === "files") {
+        if (pageFiles) pageFiles.classList.remove("hidden");
+        setNavActive(btnFiles);
+        fetchDirectory();
+        // Removed clipboard history call
+      } else if (page === "controls") {
+        if (pageControls) pageControls.classList.remove("hidden");
+        setNavActive(btnControls);
+      } else if (page === "settings") {
+        if (pageSettings) pageSettings.classList.remove("hidden");
+        if (btnHeaderSettings) btnHeaderSettings.className = headerActiveClass;
+        fetchStartupItems();
+        fetchServerConsumption();
+        window._srvPollInterval = setInterval(fetchServerConsumption, 3000);
+      } else if (page === "logs") {
+        if (pageLogs) pageLogs.classList.remove("hidden");
+        if (btnHeaderLogs) btnHeaderLogs.className = headerActiveClass;
+        fetchAuditLogs();
+      }
+
+      // Clear server consumption poll when navigating away from settings
+      if (page !== "settings" && window._srvPollInterval) {
+        clearInterval(window._srvPollInterval);
+        window._srvPollInterval = null;
+      }
+    }
+
+    async function fetchServerConsumption() {
+      try {
+        const res = await apiCall("/api/server/consumption");
+        const d = await res.json();
+        // Basic fields
+        const cpuEl = document.getElementById('srv-cpu');
+        const ramEl = document.getElementById('srv-ram');
+        const pidEl = document.getElementById('srv-pid');
+        const thrEl = document.getElementById('srv-threads');
+        if (cpuEl) cpuEl.innerText = `${d.cpu_percent}%`;
+        if (ramEl) ramEl.innerText = `${d.ram_mb} MB`;
+        if (pidEl) pidEl.innerText = d.pid;
+        if (thrEl) thrEl.innerText = d.threads;
+
+        // CPU bar
+        const cpuBar = document.getElementById('srv-cpu-bar');
+        const cpuVs = document.getElementById('srv-cpu-vs');
+        if (cpuBar) cpuBar.style.width = Math.min(d.cpu_percent, 100) + '%';
+        const sysCpu = window._lastSystemCpu || 0;
+        if (cpuVs) cpuVs.innerText = `smoothed avg · vs. system: ${sysCpu}% total`;
+
+        // RAM bar
+        const ramBar = document.getElementById('srv-ram-bar');
+        const ramVs = document.getElementById('srv-ram-vs');
+        const sysRamTotal = window._lastRamTotalGB || 0; // in GB
+        if (sysRamTotal > 0) {
+          const srvRamGB = d.ram_mb / 1024;
+          const pct = Math.min((srvRamGB / sysRamTotal) * 100, 100);
+          if (ramBar) ramBar.style.width = Math.min(pct, 100) + '%';
+          if (ramVs) ramVs.innerText = `${pct.toFixed(2)}% of ${sysRamTotal.toFixed(1)} GB system RAM`;
+        } else {
+          if (ramBar) ramBar.style.width = '0%';
+          if (ramVs) ramVs.innerText = 'of total system RAM';
+        }
+      } catch (e) {
+        // Silently ignore
+      }
+    }
+
+    // Live metrics polling for Dashboard
+    async function fetchMetrics() {
+      try {
+        const response = await apiCall("/api/stats");
+        const data = await response.json();
+
+        document.getElementById("comp-name").innerText = data.computer_name;
+        const toolsCompName = document.getElementById("comp-name-tools");
+        if (toolsCompName) toolsCompName.innerText = data.computer_name;
+
+        const uptimeEl = document.getElementById("uptime-display");
+        if (uptimeEl && data.uptime) {
+          uptimeEl.innerText = `UPTIME: ${data.uptime}`;
+        }
+
+        document.getElementById("cpu-percent").innerText = `${data.cpu.percent}%`;
+        document.getElementById("cpu-speed").innerText = data.cpu.speed;
+        document.getElementById("ram-used").innerText = `${data.ram.used}GB`;
+        document.getElementById("ram-free").innerText = `${data.ram.free}GB Free`;
+
+        // Update Battery info
+        const battCard = document.getElementById("battery-card");
+        if (battCard && data.battery) {
+          battCard.classList.remove("hidden");
+          const battPercent = document.getElementById("battery-percent");
+          if (battPercent) battPercent.innerText = `${data.battery.percent}%`;
+          const battTime = document.getElementById("battery-time-left");
+          if (battTime) battTime.innerText = `Remaining: ${data.battery.time_left}`;
+          const battPlugged = document.getElementById("battery-plugged");
+          if (battPlugged) {
+            if (data.battery.plugged) {
+              battPlugged.classList.remove("hidden");
+            } else {
+              battPlugged.classList.add("hidden");
+            }
+          }
+        } else if (battCard) {
+          battCard.classList.add("hidden");
+        }
+
+        // Cache system stats for server consumption comparison
+        window._lastSystemCpu = data.cpu.percent;
+        window._lastRamTotalGB = data.ram.total;
+
+        // Telemetry history queue for real-time chart
+        window.cpuHistory.shift();
+        window.cpuHistory.push(data.cpu.percent);
+
+        const ramPercent = data.ram.total > 0 ? (data.ram.used / data.ram.total) * 100 : 0;
+        window.ramHistory.shift();
+        window.ramHistory.push(ramPercent);
+        drawChart();
+
+        // GPU Outputs & Temp Warning
+        if (data.gpus && data.gpus.length >= 2) {
+          for (let gi = 0; gi < 2; gi++) {
+            const g = data.gpus[gi];
+            document.getElementById(`gpu${gi}-name`).innerText = `[${gi}] ${g.name}`;
+            document.getElementById(`gpu${gi}-load`).innerText = `${g.load}%`;
+            const tempEl = document.getElementById(`gpu${gi}-temp`);
+            if (g.temp !== null && g.temp !== undefined) {
+              tempEl.innerText = `${g.temp}°C`;
+              if (g.temp >= 80) {
+                tempEl.className = "text-[10px] text-red-600 font-bold mt-0.5 animate-pulse";
+              } else {
+                tempEl.className = "text-[10px] text-[#9a9898] dark:text-[#6c6c6c] mt-0.5";
+              }
+            } else {
+              tempEl.innerText = `TEMP N/A`;
+              tempEl.className = "text-[10px] text-[#9a9898] dark:text-[#6c6c6c] mt-0.5";
+            }
+          }
+        }
+
+        // Compact Storage Mapping
+        document.getElementById("disk-c-meta").innerText =
+          `${data.storage.C.free}GB Free / ${data.storage.C.total}GB (${data.storage.C.percent}%)`;
+        document.getElementById("disk-d-meta").innerText =
+          `${data.storage.D.free}GB Free / ${data.storage.D.total}GB (${data.storage.D.percent}%)`;
+
+        document.getElementById("net-up").innerText = data.network.up_speed;
+        document.getElementById("net-down").innerText = data.network.down_speed;
+
+        // Processes state update & render
+        window.allProcesses = data.processes || [];
+        renderProcesses();
+      } catch (error) {
+        console.error("Connection drops detected on API monitoring link channels:", error);
+      }
+    }
+
+    async function killApp(pid) {
+      if (confirm(`Kill running target thread process execution profile at PID ${pid}?`)) {
+        try {
+          await apiCall("/api/kill", "POST", { pid: pid });
+          fetchMetrics();
+        } catch (err) {
+          console.error("Signal block failure mapping package drop logs.");
+        }
+      }
+    }
+
+    // --- MACRO BUTTONS TRIGGERS ---
+    let consoleTimeout;
+    function showConsoleLog(text, isError = false) {
+      const consoleEl = document.getElementById("macro-console");
+      const textEl = document.getElementById("macro-console-text");
+      if (!consoleEl || !textEl) return;
+      consoleEl.classList.remove("hidden");
+      textEl.innerText = text;
+      if (isError) {
+        textEl.className = "text-[#cc241d] dark:text-[#ff6c60] font-bold";
+      } else {
+        textEl.className = "text-[#201d1d] dark:text-[#e5e5e5] font-bold";
+      }
+
+      clearTimeout(consoleTimeout);
+      consoleTimeout = setTimeout(() => {
+        consoleEl.classList.add("hidden");
+      }, 6000);
+    }
+
+    async function runMacro(type) {
+      let targetBtn, originalLabel, endpoint;
+      if (type === 'lock') {
+        targetBtn = document.getElementById("btn-lock");
+        originalLabel = "[LOCK_PC]";
+        endpoint = "/api/macro/lock";
+        showConsoleLog("Executing PC Lock workstation routine...");
+      } else if (type === 'empty-memory') {
+        targetBtn = document.getElementById("btn-empty");
+        originalLabel = "[FLUSH_RAM]";
+        endpoint = "/api/macro/empty-memory";
+        showConsoleLog("Requesting Windows Memory flushes...");
+      } else if (type === 'close-games') {
+        targetBtn = document.getElementById("btn-close-games");
+        originalLabel = "[GAME_MODE]";
+        endpoint = "/api/macro/close-games";
+        showConsoleLog("Terminating games and heavy background daemons...");
+      } else if (type === 'power-off') {
+        if (!confirm("WARNING: Are you sure you want to SHUT DOWN the host computer?")) {
+          return;
+        }
+        targetBtn = document.getElementById("btn-settings-power-off");
+        originalLabel = "[POWER_OFF]";
+        endpoint = "/api/macro/power-off";
+        showConsoleLog("Initiating host system shutdown...");
+      } else if (type === 'restart') {
+        if (!confirm("WARNING: Are you sure you want to RESTART the host computer?")) {
+          return;
+        }
+        targetBtn = document.getElementById("btn-settings-restart-pc");
+        originalLabel = "[RESTART_PC]";
+        endpoint = "/api/macro/restart";
+        showConsoleLog("Initiating host system restart...");
+      } else if (type === 'sleep') {
+        targetBtn = document.getElementById("btn-settings-sleep-pc");
+        originalLabel = "[SLEEP_PC]";
+        endpoint = "/api/macro/sleep";
+        showConsoleLog("Suspending host system to sleep...");
+      }
+
+      if (!targetBtn) return;
+      targetBtn.disabled = true;
+      targetBtn.innerText = "[RUNNING...]";
+
+      try {
+        const response = await apiCall(endpoint, 'POST');
+        const resData = await response.json();
+        if (response.ok) {
+          showConsoleLog(`> SUCCESS: ${resData.message || 'Routine finished.'}`);
+          fetchMetrics();
+        } else {
+          showConsoleLog(`> ERROR: ${resData.message || 'Request rejected.'}`, true);
+        }
+      } catch (err) {
+        showConsoleLog(`> FAIL: Network link offline.`, true);
+      } finally {
+        targetBtn.disabled = false;
+        targetBtn.innerText = originalLabel;
+      }
+    }
+
+    async function captureScreenshot() {
+      const modal = document.getElementById("screenshot-modal");
+      const img = document.getElementById("screenshot-img");
+      const loading = document.getElementById("screenshot-loading");
+      const timestamp = document.getElementById("screenshot-timestamp");
+      const downloadLink = document.getElementById("screenshot-download-link");
+      const btn = document.getElementById("btn-screenshot");
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "[CAPTURING...]";
+      }
+
+      modal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0", "pointer-events-none");
+        modal.classList.add("opacity-100", "pointer-events-auto");
+      });
+      loading.classList.remove("hidden");
+      img.src = "";
+
+      try {
+        const timeNow = new Date().toISOString().replace('T', ' ').substring(0, 19);
+        const screenshotUrl = `${API_BASE}/api/screenshot?_t=${Date.now()}`;
+
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          img.src = screenshotUrl;
+          downloadLink.href = screenshotUrl;
+          timestamp.innerText = `SYS_TIME: ${timeNow}`;
+          loading.classList.add("hidden");
+        };
+        tempImg.onerror = () => {
+          loading.innerText = "ERROR_LOADING_IMAGE";
+          showConsoleLog("> SCREENSHOT FAIL: Could not load captured image.", true);
+        };
+        tempImg.src = screenshotUrl;
+
+        showConsoleLog("> SCREENSHOT: Display capture successfully completed.");
+      } catch (err) {
+        loading.innerText = "CAPTURE_FAILED";
+        showConsoleLog("> SCREENSHOT FAIL: Connection error.", true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "[SCREENSHOT]";
+        }
+      }
+    }
+
+    function refreshScreenshot() {
+      captureScreenshot();
+    }
+
+    function closeScreenshotModal() {
+      const modal = document.getElementById("screenshot-modal");
+      modal.classList.remove("opacity-100", "pointer-events-auto");
+      modal.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+      }, 300);
+    }
+
+    // --- AIRDROP UPLOADER ---
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("airdrop-file");
+    const uploadStatus = document.getElementById("upload-status");
+    const uploadFilename = document.getElementById("upload-filename");
+    const uploadProgressPercent = document.getElementById("upload-progress-percent");
+    const uploadProgressBar = document.getElementById("upload-progress-bar");
+
+    if (dropZone) {
+      dropZone.addEventListener("click", () => fileInput.click());
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-[#201d1d]", "dark:border-[#e5e5e5]", "bg-[rgba(15,0,0,0.02)]", "dark:bg-[rgba(255,255,255,0.02)]");
+      });
+
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-[#201d1d]", "dark:border-[#e5e5e5]", "bg-[rgba(15,0,0,0.02)]", "dark:bg-[rgba(255,255,255,0.02)]");
+      });
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-[#201d1d]", "dark:border-[#e5e5e5]", "bg-[rgba(15,0,0,0.02)]", "dark:bg-[rgba(255,255,255,0.02)]");
+        if (e.dataTransfer.files.length > 0) {
+          handleUpload(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+          handleUpload(fileInput.files[0]);
+        }
+      });
+    }
+
+    function handleUpload(file) {
+      uploadStatus.classList.remove("hidden");
+      uploadFilename.innerText = file.name;
+      uploadProgressPercent.innerText = "0%";
+      uploadProgressBar.style.width = "0%";
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `${API_BASE}/api/airdrop/upload`, true);
+
+      // Attach token
+      const token = localStorage.getItem("auth_token") || "";
+      if (token) {
+        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+      }
+
+      xhr.upload.addEventListener("progress", (e) => {
+        if (e.lengthComputable) {
+          const percentComplete = Math.round((e.loaded / e.total) * 100);
+          uploadProgressPercent.innerText = `${percentComplete}%`;
+          uploadProgressBar.style.width = `${percentComplete}%`;
+        }
+      });
+
+      xhr.onload = function () {
+        if (xhr.status === 200) {
+          uploadProgressPercent.innerText = "DONE";
+          uploadProgressBar.style.width = "100%";
+          showConsoleLog(`> AIRDROP: Saved ${file.name} to Downloads.`);
+          fetchRecentUploads();
+          setTimeout(() => {
+            uploadStatus.classList.add("hidden");
+          }, 3000);
+        } else {
+          uploadProgressPercent.innerText = "FAIL";
+          showConsoleLog("> AIRDROP: File transmission failure.", true);
+        }
+      };
+
+      xhr.onerror = function () {
+        uploadProgressPercent.innerText = "FAIL";
+        showConsoleLog("> AIRDROP: Connection error.", true);
+      };
+
+      xhr.send(formData);
+    }
+
+    async function fetchRecentUploads() {
+      try {
+        const response = await apiCall("/api/airdrop/recent");
+        const data = await response.json();
+        const container = document.getElementById("upload-history");
+        if (!container) return;
+
+        if (data.length === 0) {
+          container.innerHTML = `<div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">No uploads logged.</div>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        data.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between p-3 text-xs bg-[#fdfcfc] dark:bg-[#151414] transition-colors duration-300";
+          row.innerHTML = `
+              <div class="pr-2 min-w-0">
+                <div class="max-w-[180px] font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate" title="${item.name}">${item.name}</div>
+                <div class="mt-0.5 text-[#646262] text-[10px] dark:text-[#a0a0a0]">${item.size} | Saved at ${item.time}</div>
+              </div>
+              <div class="flex gap-1">
+                <button onclick="copyPath(event, '${item.path.replace(/\\/g, '\\\\')}')" class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] whitespace-nowrap transition-colors cursor-pointer">
+                  [COPY PATH]
+                </button>
+                <button onclick="revealPath(event, '${item.path.replace(/\\/g, '\\\\')}')" class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded-[4px] font-bold text-[#646262] text-[10px] dark:text-[#a0a0a0] whitespace-nowrap transition-colors cursor-pointer">
+                  [REVEAL]
+                </button>
+              </div>
+            `;
+          container.appendChild(row);
+        });
+      } catch (err) {
+        console.error("AirDrop log mapping failure:", err);
+      }
+    }
+
+    function copyPath(event, path) {
+      event.stopPropagation();
+      navigator.clipboard.writeText(path).then(() => {
+        showConsoleLog("> PATH COPIED to user clipboard.");
+      }).catch(err => {
+        showConsoleLog("> FAIL copying path.", true);
+      });
+    }
+
+    // --- LATENCY DIAGNOSTICS & PING ---
+    async function fetchNetworkPing() {
+      try {
+        const response = await apiCall("/api/network/ping");
+        const data = await response.json();
+
+        document.getElementById("ping-gateway").innerText = data.gateway_ping;
+        document.getElementById("ping-gateway-ip").innerText = data.gateway;
+        document.getElementById("ping-internet").innerText = data.internet_ping;
+      } catch (err) {
+        console.error("Ping diagnostics metrics dropped:", err);
+      }
+    }
+
+    // --- SPEED TEST ---
+    let isSpeedTesting = false;
+    let spinnerInterval;
+
+    async function runSpeedTest() {
+      if (isSpeedTesting) return;
+
+      isSpeedTesting = true;
+      const btn = document.getElementById("btn-speedtest");
+      const speedVal = document.getElementById("speed-down");
+      const speedMeta = document.getElementById("speed-meta");
+
+      btn.disabled = true;
+      speedVal.innerHTML = `-- <span class="font-normal text-[#646262] dark:text-[#a0a0a0] text-xs">Mbps</span>`;
+      speedMeta.innerText = "Running CDN download speed test...";
+
+      const spinChars = ["|", "/", "-", "\\"];
+      let spinIdx = 0;
+      spinnerInterval = setInterval(() => {
+        btn.innerText = `[TESTING ${spinChars[spinIdx]}]`;
+        spinIdx = (spinIdx + 1) % spinChars.length;
+      }, 150);
+
+      try {
+        const response = await apiCall("/api/network/speedtest", "POST");
+        const data = await response.json();
+        clearInterval(spinnerInterval);
+
+        if (response.ok) {
+          speedVal.innerHTML = `${data.download_mbps} <span class="font-normal text-[#646262] dark:text-[#a0a0a0] text-xs">Mbps</span>`;
+          speedMeta.innerText = `Checked using 5MB stream in ${data.duration_sec}s`;
+          showConsoleLog(`> SPEEDTEST: completed at ${data.download_mbps} Mbps.`);
+        } else {
+          speedVal.innerText = "FAIL";
+          speedMeta.innerText = data.message || "Error running test.";
+          showConsoleLog(`> SPEEDTEST failed.`, true);
+        }
+      } catch (err) {
+        clearInterval(spinnerInterval);
+        speedVal.innerText = "OFFLINE";
+        speedMeta.innerText = "Network fetch timeout or offline.";
+        showConsoleLog(`> SPEEDTEST link failure.`, true);
+      } finally {
+        isSpeedTesting = false;
+        btn.disabled = false;
+        btn.innerText = "[RUN TEST]";
+      }
+    }
+
+    // --- REAL-TIME CANVAS CHART ---
+    const maxHistory = 40;
+    window.cpuHistory = new Array(maxHistory).fill(0);
+    window.ramHistory = new Array(maxHistory).fill(0);
+
+    function drawChart() {
+      const canvas = document.getElementById("telemetry-chart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const width = canvas.width;
+      const height = canvas.height;
+      ctx.clearRect(0, 0, width, height);
+
+      const isDark = document.documentElement.classList.contains("dark");
+
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.06)" : "rgba(15,0,0,0.04)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        const y = (height / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      const step = width / (maxHistory - 1);
+
+      // Draw CPU (Solid Line)
+      ctx.strokeStyle = isDark ? "#e5e5e5" : "#201d1d";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i < maxHistory; i++) {
+        const val = window.cpuHistory[i];
+        const x = i * step;
+        const y = height - (val / 100) * (height - 4) - 2;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Draw RAM (Dashed Line)
+      ctx.strokeStyle = isDark ? "#6c6c6c" : "#9a9898";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      for (let i = 0; i < maxHistory; i++) {
+        const val = window.ramHistory[i];
+        const x = i * step;
+        const y = height - (val / 100) * (height - 4) - 2;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // --- PROCESS LIST FILTER & SORT ---
+    window.allProcesses = [];
+    window.processSort = 'ram';
+    window.processSearch = '';
+
+    function setProcessSort(mode) {
+      window.processSort = mode;
+      const btnRam = document.getElementById("sort-ram-btn");
+      const btnCpu = document.getElementById("sort-cpu-btn");
+      if (!btnRam || !btnCpu) return;
+      if (mode === 'ram') {
+        btnRam.className = "text-[8px] font-bold px-2 py-0.5 rounded border border-[#201d1d] dark:border-[#e5e5e5] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition cursor-pointer select-none";
+        btnCpu.className = "text-[8px] font-bold px-2 py-0.5 rounded border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] bg-[#fdfcfc] dark:bg-[#151414] text-[#646262] dark:text-[#a0a0a0] hover:text-[#201d1d] dark:hover:text-[#fdfcfc] transition cursor-pointer select-none";
+      } else {
+        btnCpu.className = "text-[8px] font-bold px-2 py-0.5 rounded border border-[#201d1d] dark:border-[#e5e5e5] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition cursor-pointer select-none";
+        btnRam.className = "text-[8px] font-bold px-2 py-0.5 rounded border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] bg-[#fdfcfc] dark:bg-[#151414] text-[#646262] dark:text-[#a0a0a0] hover:text-[#201d1d] dark:hover:text-[#fdfcfc] transition cursor-pointer select-none";
+      }
+      renderProcesses();
+    }
+
+    function filterProcesses() {
+      window.processSearch = document.getElementById("process-search").value.toLowerCase();
+      renderProcesses();
+    }
+
+    function renderProcesses() {
+      const processContainer = document.getElementById("process-list");
+      if (!processContainer) return;
+
+      let filtered = window.allProcesses.filter(proc =>
+        proc.name.toLowerCase().includes(window.processSearch)
+      );
+
+      filtered.sort((a, b) => b[window.processSort] - a[window.processSort]);
+
+      processContainer.innerHTML = "";
+      if (filtered.length === 0) {
+        processContainer.innerHTML = `<div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">No matching daemons found.</div>`;
+        return;
+      }
+
+      filtered.forEach((proc) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between p-3 bg-[#fdfcfc] dark:bg-[#151414] text-xs transition-colors duration-300";
+        row.innerHTML = `
+            <div class="pr-2 min-w-0">
+              <div class="max-w-[190px] font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate">${proc.name}</div>
+              <div class="mt-0.5 text-[#646262] text-[10px] dark:text-[#a0a0a0]">CPU: ${proc.cpu}% | RAM: ${proc.ram}MB</div>
+            </div>
+            <button onclick="killApp(${proc.pid})" class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1 border border-[#646262] dark:border-[#a0a0a0] rounded-[4px] font-bold text-[#201d1d] text-[10px] dark:text-[#e5e5e5] transition-colors cursor-pointer">
+              [KILL]
+            </button>
+          `;
+        processContainer.appendChild(row);
+      });
+    }
+
+    // --- MEDIA CONTROLS ---
+    async function triggerMedia(action) {
+      try {
+        const response = await apiCall("/api/media/control", "POST", { action: action });
+        if (response.ok) {
+          showConsoleLog(`> MEDIA: Triggered ${action}`);
+        } else {
+          showConsoleLog(`> MEDIA ERROR: Failed to trigger`, true);
+        }
+      } catch (err) {
+        showConsoleLog(`> MEDIA FAIL: Network link offline.`, true);
+      }
+    }
+
+    // --- REVEAL PATH ---
+    async function revealPath(event, path) {
+      event.stopPropagation();
+      try {
+        const response = await apiCall("/api/airdrop/reveal", "POST", { path: path });
+        const resData = await response.json();
+        if (response.ok) {
+          showConsoleLog("> REVEAL: Opened folder & selected file.");
+        } else {
+          showConsoleLog(`> REVEAL ERROR: ${resData.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> REVEAL FAIL: Network link offline.", true);
+      }
+    }
+
+    // --- DIRECTORY EXPLORER & CLIPBOARD ---
+    let currentExplorerPath = "";
+    let parentExplorerPath = "";
+
+    async function fetchDirectory(path = "") {
+      const listContainer = document.getElementById("explorer-list");
+      const pathSpan = document.getElementById("explorer-current-path");
+      const parentBtn = document.getElementById("explorer-parent-btn");
+      if (!listContainer) return;
+
+      try {
+        const response = await apiCall(`/api/files/list?path=${encodeURIComponent(path)}`);
+        const data = await response.json();
+        if (response.ok) {
+          currentExplorerPath = data.current_path;
+          parentExplorerPath = data.parent_path;
+
+          pathSpan.innerText = currentExplorerPath.toUpperCase();
+
+          if (parentExplorerPath) {
+            parentBtn.classList.remove("hidden");
+          } else {
+            parentBtn.classList.add("hidden");
+          }
+
+          listContainer.innerHTML = "";
+          if (data.items.length === 0) {
+            listContainer.innerHTML = `<div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">Empty directory</div>`;
+            return;
+          }
+
+          data.items.forEach(item => {
+            if (/^[-~]/.test(item.name)) return;
+
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between p-2.5 hover:bg-[rgba(15,0,0,0.02)] dark:hover:bg-[rgba(255,255,255,0.02)] transition text-xs";
+
+            const icon = item.is_dir ? "📁" : "📄";
+            const onClickAction = item.is_dir
+              ? `fetchDirectory('${item.path.replace(/\\/g, '\\\\')}')`
+              : `downloadFile('${item.path.replace(/\\/g, '\\\\')}')`;
+
+            row.innerHTML = `
+                <div class="flex flex-1 items-center gap-2 min-w-0 cursor-pointer select-none" onclick="${onClickAction}">
+                  <span class="text-sm">${icon}</span>
+                  <div class="min-w-0">
+                    <div class="pr-2 font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate">${item.name}</div>
+                    <div class="mt-0.5 text-[#646262] text-[9px] dark:text-[#a0a0a0]">${item.mtime} ${item.size ? '| ' + item.size : ''}</div>
+                  </div>
+                </div>
+                ${!item.is_dir ? `
+                  <a href="${API_BASE}/api/files/download?path=${encodeURIComponent(item.path)}" target="_blank" download class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded font-bold text-[#646262] text-[9px] dark:text-[#a0a0a0] whitespace-nowrap transition-colors cursor-pointer">
+                    [DOWNLOAD]
+                  </a>
+                ` : ''}
+              `;
+            listContainer.appendChild(row);
+          });
+        } else {
+          listContainer.innerHTML = `<div class="p-3 font-bold text-[#cc241d] text-xs text-center">Error: ${data.message}</div>`;
+        }
+      } catch (err) {
+        listContainer.innerHTML = `<div class="p-3 font-bold text-[#cc241d] text-xs text-center">Network error</div>`;
+      }
+    }
+
+    function goParentDir() {
+      if (parentExplorerPath) {
+        fetchDirectory(parentExplorerPath);
+      }
+    }
+
+    function downloadFile(path) {
+      window.open(`${API_BASE}/api/files/download?path=${encodeURIComponent(path)}`, '_blank');
+    }
+
+
+
+    // --- QUICK MEDIA ACCESS ---
+    const MEDIA_ICONS = { photos: '🖼', videos: '🎬', archives: '📦' };
+
+    async function fetchMediaFiles(type) {
+      const containerId = `media-${type}-list`;
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = `<div class="p-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">Scanning... this may take a moment.</div>`;
+
+      try {
+        const res = await apiCall(`/api/files/media?type=${type}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          container.innerHTML = `<div class="p-3 font-bold text-[#cc241d] text-[10px] text-center">Error: ${data.message || 'scan failed'}</div>`;
+          return;
+        }
+
+        if (!data.files || data.files.length === 0) {
+          container.innerHTML = `<div class="p-3 text-[#9a9898] text-[10px] dark:text-[#6c6c6c] text-center">No ${type} found in common folders.</div>`;
+          return;
+        }
+
+        showConsoleLog(`> MEDIA: Found ${data.count} ${type}.`);
+        container.innerHTML = '';
+        data.files.forEach(file => {
+          const icon = MEDIA_ICONS[type] || '📄';
+          const safePath = encodeURIComponent(file.path);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between p-2.5 text-xs hover:bg-[rgba(15,0,0,0.02)] dark:hover:bg-[rgba(255,255,255,0.02)] transition';
+          row.innerHTML = `
+            <div class="flex flex-1 items-center gap-2 min-w-0">
+              <span class="text-sm">${icon}</span>
+              <div class="min-w-0">
+                <div class="pr-2 max-w-[190px] font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate" title="${file.name}">${file.name}</div>
+                <div class="mt-0.5 text-[#646262] text-[9px] dark:text-[#a0a0a0]">${file.mtime} | ${file.size}</div>
+              </div>
+            </div>
+            <a href="${API_BASE}/api/files/download?path=${safePath}" target="_blank" download
+               class="bg-[#fdfcfc] hover:bg-[#f1eeee] dark:bg-[#151414] dark:hover:bg-[#201e1e] px-2.5 py-1 border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] rounded font-bold text-[#646262] text-[9px] dark:text-[#a0a0a0] whitespace-nowrap transition-colors cursor-pointer">
+              [DOWNLOAD]
+            </a>`;
+          container.appendChild(row);
+        });
+      } catch (err) {
+        container.innerHTML = `<div class="p-3 font-bold text-[#cc241d] text-[10px] text-center">Network error — server offline?</div>`;
+      }
+    }
+
+    // --- P1 TO P4 NEW FUNCTIONS ---
+    async function loadBackendConfig() {
+      try {
+        const res = await apiCall("/api/config");
+        const data = await res.json();
+        if (res.ok && data.config) {
+          const cfg = data.config;
+          const tokenInput = document.getElementById("setting-auth-token");
+          if (tokenInput) tokenInput.value = cfg.auth_token;
+          if (!localStorage.getItem("auth_token")) {
+            localStorage.setItem("auth_token", cfg.auth_token);
+          }
+          window.remoteShellEnabled = cfg.remote_shell_enabled;
+          updateShellToggleUI();
+        }
+      } catch (err) {
+        console.error("Failed to load backend config", err);
+      }
+    }
+
+    function updateShellToggleUI() {
+      const btn = document.getElementById("btn-shell-toggle");
+      if (!btn) return;
+      if (window.remoteShellEnabled) {
+        btn.innerText = "ON";
+        btn.className = "text-[10px] font-bold border border-[#201d1d] dark:border-[#e5e5e5] px-3 py-1 rounded-[4px] bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition cursor-pointer select-none";
+      } else {
+        btn.innerText = "OFF";
+        btn.className = "text-[10px] font-bold border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] px-3 py-1 rounded-[4px] bg-[#fdfcfc] dark:bg-[#151414] text-[#201d1d] dark:text-[#e5e5e5] hover:bg-[#f1eeee] dark:hover:bg-[#201e1e] transition cursor-pointer select-none";
+      }
+    }
+
+    async function toggleShellSetting() {
+      const toEnable = !window.remoteShellEnabled;
+      try {
+        const res = await apiCall("/api/config", "POST", { remote_shell_enabled: toEnable });
+        if (res.ok) {
+          window.remoteShellEnabled = toEnable;
+          updateShellToggleUI();
+          showConsoleLog(`> SECURITY: Remote shell toggled ${toEnable ? "ON" : "OFF"}`);
+        } else {
+          showConsoleLog("> SECURITY ERROR: Failed to toggle remote shell.", true);
+        }
+      } catch (err) {
+        showConsoleLog("> SECURITY FAIL: Connection error.", true);
+      }
+    }
+
+    async function saveAuthToken() {
+      const tokenInput = document.getElementById("setting-auth-token");
+      if (!tokenInput) return;
+      const token = tokenInput.value.trim();
+      try {
+        const res = await apiCall("/api/config", "POST", { auth_token: token });
+        if (res.ok) {
+          localStorage.setItem("auth_token", token);
+          showConsoleLog("> SECURITY: Auth token saved.");
+        } else {
+          showConsoleLog("> SECURITY ERROR: Failed to save auth token.", true);
+        }
+      } catch (err) {
+        showConsoleLog("> SECURITY FAIL: Connection error.", true);
+      }
+    }
+
+    async function fetchStartupItems() {
+      const container = document.getElementById("startup-list");
+      if (!container) return;
+      try {
+        const res = await apiCall("/api/system/startup");
+        const data = await res.json();
+        if (res.ok) {
+          container.innerHTML = "";
+          if (data.startup_items.length === 0) {
+            container.innerHTML = `<div class="p-3 text-[#646262] dark:text-[#a0a0a0] text-xs text-center">No startup items found.</div>`;
+            return;
+          }
+          data.startup_items.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between p-3 bg-[#fdfcfc] dark:bg-[#151414] text-xs transition-colors duration-300";
+            const btnText = item.enabled ? "[ENABLED]" : "[DISABLED]";
+            const btnClass = item.enabled
+              ? "text-[10px] font-bold border border-[#201d1d] dark:border-[#e5e5e5] px-2 py-1 rounded bg-[#201d1d] dark:bg-[#e5e5e5] text-[#fdfcfc] dark:text-[#0f0e0e] transition select-none cursor-pointer"
+              : "text-[10px] font-bold border border-[rgba(15,0,0,0.12)] dark:border-[rgba(255,255,255,0.08)] px-2 py-1 rounded bg-[#fdfcfc] dark:bg-[#151414] text-[#201d1d] dark:text-[#e5e5e5] hover:bg-[#f1eeee] dark:hover:bg-[#201e1e] transition select-none cursor-pointer";
+
+            row.innerHTML = `
+              <div class="pr-2 min-w-0">
+                <div class="max-w-[200px] font-bold text-[#201d1d] dark:text-[#e5e5e5] truncate" title="${item.name}">${item.name}</div>
+                <div class="mt-0.5 text-[#646262] text-[9px] dark:text-[#a0a0a0] truncate" title="${item.command}">${item.command}</div>
+              </div>
+              <button onclick="toggleStartupItem('${item.name.replace(/'/g, "\\'")}', ${!item.enabled})" class="${btnClass}">
+                ${btnText}
+              </button>
+            `;
+            container.appendChild(row);
+          });
+        } else {
+          container.innerHTML = `<div class="p-3 text-red-600 text-xs text-center">Failed to load startup items.</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="p-3 text-red-600 text-xs text-center">Network error loading startup registry.</div>`;
+      }
+    }
+
+    async function toggleStartupItem(name, toEnable) {
+      try {
+        const res = await apiCall("/api/system/startup", "POST", { name: name, enabled: toEnable });
+        if (res.ok) {
+          showConsoleLog(`> STARTUP: Toggled "${name}" to ${toEnable ? "enabled" : "disabled"}`);
+          fetchStartupItems();
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> STARTUP ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> STARTUP FAIL: Connection error.", true);
+      }
+    }
+
+    window.totalLogsCount = 0;
+    window.lastReadLogsCount = 0;
+
+    async function fetchAuditLogs(manual = true) {
+      const container = document.getElementById("event-log");
+      try {
+        const res = await apiCall("/api/logs");
+        const data = await res.json();
+        if (res.ok) {
+          const logs = data.logs || [];
+          const logsPage = document.getElementById("page-logs");
+          const isLogsPageVisible = logsPage && !logsPage.classList.contains("hidden");
+
+          if (isLogsPageVisible) {
+            window.lastReadLogsCount = logs.length;
+          }
+          window.totalLogsCount = logs.length;
+
+          const badge = document.getElementById("log-badge");
+          if (badge) {
+            const unread = Math.max(0, window.totalLogsCount - window.lastReadLogsCount);
+            if (unread > 0) {
+              badge.innerText = unread;
+              badge.classList.remove("hidden");
+            } else {
+              badge.classList.add("hidden");
+            }
+          }
+
+          if (container) {
+            container.innerHTML = "";
+            if (logs.length === 0) {
+              container.innerHTML = `<div class="py-4 text-[#6c6c6c] text-center">No audit log records found.</div>`;
+              return;
+            }
+            logs.forEach(log => {
+              const div = document.createElement("div");
+              const escapedLog = log.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              if (log.includes("ERROR") || log.includes("FAIL")) {
+                div.className = "text-[#ff6c60]";
+              } else if (log.includes("CMD_EXEC") || log.includes("MACRO_EXEC")) {
+                div.className = "text-[#fdb813] dark:text-[#ffb86c]";
+              } else {
+                div.className = "text-[#a0a0a0]";
+              }
+              div.style.whiteSpace = "pre-wrap";
+              div.innerHTML = escapedLog;
+              container.appendChild(div);
+            });
+          }
+        }
+      } catch (err) {
+        if (manual && container) {
+          container.innerHTML = `<div class="py-4 text-[#ff6c60] text-center">Network error connecting to logs stream.</div>`;
+        }
+      }
+    }
+
+
+
+    async function clickMouse(button) {
+      try {
+        await apiCall("/api/input/mouse", "POST", { action: "click", button: button });
+      } catch (err) {
+        showConsoleLog("> MOUSE CLICK FAIL: Server offline.", true);
+      }
+    }
+
+    async function sendMouseMove(dx, dy) {
+      if (dx === 0 && dy === 0) return;
+      try {
+        await apiCall("/api/input/mouse", "POST", { action: "move", dx: dx, dy: dy });
+      } catch (err) {
+        console.error("Failed to send mouse move", err);
+      }
+    }
+
+    async function sendMouseScroll(delta) {
+      try {
+        await apiCall("/api/input/mouse", "POST", { action: "scroll", delta: delta });
+      } catch (err) {
+        console.error("Failed to send scroll", err);
+      }
+    }
+
+    async function sendKeyboardText(text) {
+      try {
+        await apiCall("/api/input/keyboard", "POST", { text: text });
+      } catch (err) {
+        console.error("Failed to send keyboard text", err);
+      }
+    }
+
+    async function sendKey(key) {
+      try {
+        await apiCall("/api/input/keyboard", "POST", { key: key });
+      } catch (err) {
+        console.error("Failed to send key", err);
+      }
+    }
+
+    async function sendCombo(combo) {
+      try {
+        await apiCall("/api/input/keyboard", "POST", { combo: combo });
+      } catch (err) {
+        console.error("Failed to send combo", err);
+      }
+    }
+
+    async function triggerWOL() {
+      const macIn = document.getElementById("wol-mac");
+      const ipIn = document.getElementById("wol-ip");
+      const portIn = document.getElementById("wol-port");
+      if (!macIn) return;
+
+      const mac = macIn.value.trim();
+      const ip = ipIn ? ipIn.value.trim() : "255.255.255.255";
+      const port = portIn ? parseInt(portIn.value.trim(), 10) : 9;
+
+      if (!mac) {
+        showConsoleLog("> WOL: MAC address required.", true);
+        macIn.focus();
+        return;
+      }
+      try {
+        const res = await apiCall("/api/network/wol", "POST", { mac: mac, ip: ip, port: port });
+        const data = await res.json();
+        if (res.ok) {
+          showConsoleLog(`> WOL SUCCESS: Magic packet broadcast to ${mac}`);
+        } else {
+          showConsoleLog(`> WOL ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> WOL FAIL: Connection offline.", true);
+      }
+    }
+
+    async function launchApp(appKey) {
+      try {
+        const res = await apiCall("/api/macro/launch", "POST", { app: appKey });
+        if (res.ok) {
+          showConsoleLog(`> LAUNCHER: Started predefined app "${appKey}"`);
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> LAUNCHER ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> LAUNCHER FAIL: Connection offline.", true);
+      }
+    }
+
+    async function launchCustomApp() {
+      const input = document.getElementById("custom-app-path");
+      if (!input) return;
+      const path = input.value.trim();
+      if (!path) {
+        showConsoleLog("> LAUNCHER: Path cannot be empty.", true);
+        input.focus();
+        return;
+      }
+      try {
+        const res = await apiCall("/api/macro/launch", "POST", { path: path });
+        if (res.ok) {
+          showConsoleLog(`> LAUNCHER: Executed custom target ${path}`);
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> LAUNCHER ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> LAUNCHER FAIL: Connection offline.", true);
+      }
+    }
+
+    async function triggerOpenURL() {
+      const input = document.getElementById("open-url-input");
+      if (!input) return;
+      const url = input.value.trim();
+      if (!url) {
+        showConsoleLog("> OPEN_URL: Enter a valid link first.", true);
+        input.focus();
+        return;
+      }
+      try {
+        const res = await apiCall("/api/macro/open-url", "POST", { url: url });
+        if (res.ok) {
+          showConsoleLog(`> URL LAUNCH: Opened ${url}`);
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> URL ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> URL FAIL: Connection offline.", true);
+      }
+    }
+
+    async function triggerToast() {
+      const titleIn = document.getElementById("toast-title");
+      const messageIn = document.getElementById("toast-message");
+      if (!titleIn || !messageIn) return;
+      const title = titleIn.value.trim();
+      const msg = messageIn.value.trim();
+      if (!msg) {
+        showConsoleLog("> NOTIFY: Message content cannot be empty.", true);
+        messageIn.focus();
+        return;
+      }
+      try {
+        const res = await apiCall("/api/macro/notify", "POST", { title: title || "BRAINDANCE", message: msg });
+        if (res.ok) {
+          showConsoleLog("> NOTIFY: Toast pushed to host.");
+          messageIn.value = "";
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> NOTIFY ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> NOTIFY FAIL: Link offline.", true);
+      }
+    }
+
+    async function playSound(soundKey) {
+      try {
+        const res = await apiCall("/api/macro/play-sound", "POST", { sound: soundKey });
+        if (res.ok) {
+          showConsoleLog(`> AUDIO: Playing system WAV for "${soundKey}"`);
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> AUDIO ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> AUDIO FAIL: Connection offline.", true);
+      }
+    }
+
+    async function playCustomSound() {
+      const input = document.getElementById("custom-sound-path");
+      if (!input) return;
+      const path = input.value.trim();
+      if (!path) {
+        showConsoleLog("> AUDIO: WAV path cannot be empty.", true);
+        input.focus();
+        return;
+      }
+      try {
+        const res = await apiCall("/api/macro/play-sound", "POST", { file: path });
+        if (res.ok) {
+          showConsoleLog(`> AUDIO: Playing custom WAV file.`);
+        } else {
+          const data = await res.json();
+          showConsoleLog(`> AUDIO ERROR: ${data.message}`, true);
+        }
+      } catch (err) {
+        showConsoleLog("> AUDIO FAIL: Connection offline.", true);
+      }
+    }
+
+    function updateVolumeLabel(val) {
+      const lbl = document.getElementById("volume-level");
+      if (lbl) lbl.innerText = `${val}%`;
+    }
+
+    async function sendVolume(val) {
+      try {
+        const res = await apiCall("/api/media/volume-set", "POST", { level: parseInt(val, 10) });
+        if (res.ok) {
+          showConsoleLog(`> VOLUME: Set master volume to ${val}%`);
+        } else {
+          showConsoleLog("> VOLUME ERROR: Failed to update sound level.", true);
+        }
+      } catch (err) {
+        showConsoleLog("> VOLUME FAIL: Link offline.", true);
+      }
+    }
+
+    async function fetchSystemInfo() {
+      try {
+        const res = await apiCall("/api/system/info");
+        const data = await res.json();
+        if (res.ok) {
+          document.getElementById("sysinfo-os").innerText = data.os;
+          document.getElementById("sysinfo-cpu").innerText = data.cpu_model;
+          document.getElementById("sysinfo-ram").innerText = `${data.total_ram_gb} GB`;
+          document.getElementById("sysinfo-ssd").innerText = data.ssds || "N/A";
+          document.getElementById("sysinfo-hdd").innerText = data.hdds || "N/A";
+        }
+      } catch (err) {
+        console.error("Failed to fetch system info", err);
+      }
+    }
+
+    // --- BOOT SEQUENCE ANIMATION ---
+    function startBootSequence() {
+      const overlay = document.getElementById("boot-overlay");
+      const linesEl = document.getElementById("boot-lines");
+      const cursor = document.getElementById("boot-cursor");
+
+      const bootMessages = [
+        "[ + ] BRAINDANCE_CORE INITIALIZING...",
+        "[ + ] CONNECTING TO HOST TELEMETRY ROUTER...",
+        "[ + ] MOUNTING MEMORY TRANSLATION CHANNELS...",
+        "[ + ] SYNCING FILESYSTEM CACHES...",
+        "[ + ] LOADING NETWORK INTERFACE DRIVERS...",
+        "[ + ] SYSTEM INTERFACE ACTIVE. READY.",
+      ];
+
+      const lineDelay = Math.floor(1600 / bootMessages.length);
+      let idx = 0;
+
+      function printNextLine() {
+        if (idx < bootMessages.length) {
+          const line = document.createElement("div");
+          line.textContent = bootMessages[idx];
+          line.style.opacity = "0";
+          line.style.transition = "opacity 0.15s ease";
+          linesEl.appendChild(line);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => { line.style.opacity = "1"; });
+          });
+          idx++;
+          setTimeout(printNextLine, lineDelay);
+        } else {
+          cursor.style.display = "none";
+          setTimeout(() => {
+            overlay.style.opacity = "0";
+            setTimeout(() => {
+              overlay.style.display = "none";
+            }, 400);
+          }, 100);
+        }
+      }
+
+      printNextLine();
+    }
+
+    // Initial page and setting setup
+    applySettings();
+    loadBackendConfig();
+    fetchSystemInfo();
+    fetchMetrics();
+    setInterval(fetchMetrics, 3000);
+
+    // Audit logs poller
+    fetchAuditLogs(false);
+    setInterval(() => {
+      fetchAuditLogs(false);
+    }, 4000);
+
+    // Auto-poll ping and recent uploads only when Toolbox page is visible to avoid unnecessary ping spamming
+    setInterval(() => {
+      const pageTools = document.getElementById("page-tools");
+      if (pageTools && !pageTools.classList.contains("hidden")) {
+        fetchNetworkPing();
+      }
+    }, 5000);
+
+    // Kick off boot animation immediately on load
+    document.addEventListener("DOMContentLoaded", startBootSequence);
+
+    // ── DRAGGABLE BOTTOM NAV (bulletproof rewrite) ────────────────────────────
+    (function () {
+      const NAV_IDS = ['tab-monitor-btn', 'tab-tools-btn', 'tab-files-btn', 'tab-controls-btn'];
+      const PAGES = ['monitor', 'tools', 'files', 'controls'];
+
+      let dragging = false;
+      let ghost = null;
+      let startX = 0;
+      let activeId = null;
+
+      function pillCenters() {
+        return NAV_IDS.map(id => {
+          const el = document.getElementById(id);
+          if (!el) return 0;
+          const r = el.getBoundingClientRect();
+          return r.left + r.width / 2;
+        });
+      }
+
+      function nearestIndex(clientX) {
+        const centers = pillCenters();
+        let best = 0, bestDist = Infinity;
+        centers.forEach((cx, i) => {
+          const d = Math.abs(clientX - cx);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        return best;
+      }
+
+      function highlightNearest(clientX) {
+        const hi = nearestIndex(clientX);
+        NAV_IDS.forEach((id, i) => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.classList.toggle('nav-active', i === hi);
+          b.classList.toggle('nav-inactive', i !== hi);
+        });
+      }
+
+      function spawnGhost(btn) {
+        const old = document.getElementById('nav-drag-ghost');
+        if (old) old.remove();
+
+        const dark = document.documentElement.classList.contains('dark');
+        const g = document.createElement('div');
+        g.id = 'nav-drag-ghost';
+        g.textContent = btn.textContent.trim();
+        g.style.cssText = [
+          'position:fixed',
+          'pointer-events:none',
+          'z-index:99999',
+          `background:${dark ? '#e5e5e5' : '#201d1d'}`,
+          `color:${dark ? '#0f0e0e' : '#fdfcfc'}`,
+          'font-family:"JetBrains Mono",monospace',
+          'font-size:10px',
+          'font-weight:700',
+          'padding:6px 12px',
+          'border-radius:9999px',
+          'white-space:nowrap',
+          'opacity:0.93',
+          'box-shadow:0 6px 24px rgba(0,0,0,0.28)',
+          'transform:scale(1.08)',
+          'top:0',
+          'left:0',
+        ].join(';');
+
+        const rect = btn.getBoundingClientRect();
+        g.style.top = (rect.top) + 'px';
+        g.style.left = (rect.left) + 'px';
+        g.style.width = rect.width + 'px';
+        document.body.appendChild(g);
+        return g;
+      }
+
+      function moveGhost(clientX) {
+        if (!ghost) return;
+        const nav = document.getElementById('bottom-nav');
+        if (!nav) return;
+        const navRect = nav.getBoundingClientRect();
+        const ghostW = ghost.offsetWidth;
+        const cx = Math.max(navRect.left + ghostW / 2,
+          Math.min(clientX, navRect.right - ghostW / 2));
+        ghost.style.left = (cx - ghostW / 2) + 'px';
+      }
+
+      function cleanupGhost() {
+        if (ghost) { ghost.remove(); ghost = null; }
+        document.body.style.userSelect = '';
+      }
+
+      NAV_IDS.forEach((id, idx) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+
+        btn.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          btn.setPointerCapture(e.pointerId);
+          activeId = e.pointerId;
+          startX = e.clientX;
+          dragging = false;
+        });
+
+        btn.addEventListener('pointermove', function (e) {
+          if (e.pointerId !== activeId) return;
+          const dx = Math.abs(e.clientX - startX);
+
+          if (!dragging && dx > 8) {
+            dragging = true;
+            document.body.style.userSelect = 'none';
+            ghost = spawnGhost(btn);
+          }
+
+          if (dragging) {
+            e.preventDefault();
+            moveGhost(e.clientX);
+            highlightNearest(e.clientX);
+          }
+        });
+
+        btn.addEventListener('pointerup', function (e) {
+          if (e.pointerId !== activeId) return;
+          activeId = null;
+
+          if (dragging) {
+            const landIdx = nearestIndex(e.clientX);
+            cleanupGhost();
+            dragging = false;
+            setTimeout(() => switchPage(PAGES[landIdx]), 10);
+          } else {
+            switchPage(PAGES[idx]);
+          }
+        });
+
+        btn.addEventListener('pointercancel', function (e) {
+          if (e.pointerId !== activeId) return;
+          activeId = null;
+          dragging = false;
+          cleanupGhost();
+        });
+      });
+    })();
+
+    // ── TOUCHPAD & KEYBOARD & TERMINAL BINDINGS ──────────────────────────────
+    (function () {
+      let touchDragging = false;
+      let lastTouchX = 0;
+      let lastTouchY = 0;
+      let accumulatedDx = 0;
+      let accumulatedDy = 0;
+      let touchThrottleTimer = null;
+
+      const touchpad = document.getElementById("touchpad-area");
+      if (touchpad) {
+        touchpad.addEventListener("pointerdown", (e) => {
+          touchpad.setPointerCapture(e.pointerId);
+          touchDragging = true;
+          lastTouchX = e.clientX;
+          lastTouchY = e.clientY;
+          accumulatedDx = 0;
+          accumulatedDy = 0;
+          e.preventDefault();
+        });
+
+        touchpad.addEventListener("pointermove", (e) => {
+          if (!touchDragging) return;
+          const dx = e.clientX - lastTouchX;
+          const dy = e.clientY - lastTouchY;
+          lastTouchX = e.clientX;
+          lastTouchY = e.clientY;
+
+          accumulatedDx += dx;
+          accumulatedDy += dy;
+
+          if (!touchThrottleTimer) {
+            touchThrottleTimer = setTimeout(() => {
+              sendMouseMove(accumulatedDx, accumulatedDy);
+              accumulatedDx = 0;
+              accumulatedDy = 0;
+              touchThrottleTimer = null;
+            }, 20); // 50 Hz
+          }
+          e.preventDefault();
+        });
+
+        const handlePointerUp = (e) => {
+          if (!touchDragging) return;
+          touchDragging = false;
+          touchpad.releasePointerCapture(e.pointerId);
+          if (touchThrottleTimer) {
+            clearTimeout(touchThrottleTimer);
+            touchThrottleTimer = null;
+          }
+          if (accumulatedDx !== 0 || accumulatedDy !== 0) {
+            sendMouseMove(accumulatedDx, accumulatedDy);
+          }
+          e.preventDefault();
+        };
+        touchpad.addEventListener("pointerup", handlePointerUp);
+        touchpad.addEventListener("pointercancel", handlePointerUp);
+      }
+
+      let scrollDragging = false;
+      let lastScrollY = 0;
+      let accumulatedScrollDy = 0;
+
+      const scrollStrip = document.getElementById("scroll-strip");
+      if (scrollStrip) {
+        scrollStrip.addEventListener("pointerdown", (e) => {
+          scrollStrip.setPointerCapture(e.pointerId);
+          scrollDragging = true;
+          lastScrollY = e.clientY;
+          accumulatedScrollDy = 0;
+          e.preventDefault();
+        });
+
+        scrollStrip.addEventListener("pointermove", (e) => {
+          if (!scrollDragging) return;
+          const dy = e.clientY - lastScrollY;
+          lastScrollY = e.clientY;
+          accumulatedScrollDy += dy;
+
+          const threshold = 15;
+          if (Math.abs(accumulatedScrollDy) >= threshold) {
+            const steps = Math.floor(accumulatedScrollDy / threshold);
+            accumulatedScrollDy = accumulatedScrollDy % threshold;
+            sendMouseScroll(-steps);
+          }
+          e.preventDefault();
+        });
+
+        const handleScrollUp = (e) => {
+          if (!scrollDragging) return;
+          scrollDragging = false;
+          scrollStrip.releasePointerCapture(e.pointerId);
+          e.preventDefault();
+        };
+        scrollStrip.addEventListener("pointerup", handleScrollUp);
+        scrollStrip.addEventListener("pointercancel", handleScrollUp);
+      }
+
+      const kbInput = document.getElementById("keyboard-input");
+      if (kbInput) {
+        kbInput.addEventListener("input", (e) => {
+          const val = kbInput.value;
+          if (val) {
+            sendKeyboardText(val);
+            kbInput.value = "";
+          }
+        });
+
+        kbInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            sendKey("enter");
+            kbInput.value = "";
+            e.preventDefault();
+          } else if (e.key === "Backspace") {
+            sendKey("backspace");
+            e.preventDefault();
+          } else if (e.key === "Escape") {
+            sendKey("esc");
+            e.preventDefault();
+          } else if (e.key === "Tab") {
+            sendKey("tab");
+            e.preventDefault();
+          } else if (e.key === "Delete") {
+            sendKey("del");
+            e.preventDefault();
+          }
+        });
+      }
+
+      const termInput = document.getElementById("terminal-input");
+      if (termInput) {
+        termInput.addEventListener("keydown", async (e) => {
+          if (e.key === "Enter") {
+            const cmd = termInput.value.trim();
+            if (!cmd) return;
+            termInput.value = "";
+
+            appendTerminalLine(`&gt; ${escapeHtml(cmd)}`, "text-[#39ff14] font-bold");
+
+            try {
+              const res = await apiCall("/api/cmd", "POST", { command: cmd });
+              const data = await res.json();
+
+              if (res.ok) {
+                if (data.stdout) {
+                  appendTerminalLine(escapeHtml(data.stdout), "text-[#39ff14]");
+                }
+                if (data.stderr) {
+                  appendTerminalLine(escapeHtml(data.stderr), "text-[#ff6c60]");
+                }
+                if (!data.stdout && !data.stderr) {
+                  appendTerminalLine("[Command returned no output]", "text-[#646262]");
+                }
+              } else {
+                appendTerminalLine(`Error: ${escapeHtml(data.message || 'unknown error')}`, "text-[#ff6c60] font-bold");
+              }
+            } catch (err) {
+              appendTerminalLine("Fail: Could not reach host terminal API.", "text-[#ff6c60] font-bold");
+            }
+          }
+        });
+      }
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function appendTerminalLine(htmlContent, className = "") {
+        const termOutput = document.getElementById("terminal-output");
+        if (!termOutput) return;
+        const div = document.createElement("div");
+        if (className) div.className = className;
+        div.style.whiteSpace = "pre-wrap";
+        div.innerHTML = htmlContent;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+    })();
+  </script>
+  <!-- Screenshot Modal Overlay -->
+  <div id="screenshot-modal"
+    class="hidden z-[100] fixed inset-0 flex flex-col justify-center items-center bg-black/85 opacity-0 backdrop-blur-sm transition-opacity duration-300 pointer-events-none">
+    <div class="top-4 right-4 absolute flex gap-2">
+      <button onclick="refreshScreenshot()"
+        class="bg-white/10 hover:bg-white/20 active:bg-white/30 px-3 py-1.5 border border-white/25 rounded font-mono font-bold text-white text-xs cursor-pointer select-none">
+        [REFRESH]
+      </button>
+      <button onclick="closeScreenshotModal()"
+        class="bg-white/10 hover:bg-white/20 active:bg-white/30 px-3 py-1.5 border border-white/25 rounded font-mono font-bold text-white text-xs cursor-pointer select-none">
+        [CLOSE]
+      </button>
+    </div>
+    <div class="flex flex-col items-center gap-4 px-4 w-full max-w-4xl">
+      <div
+        class="relative flex justify-center items-center bg-zinc-900/50 border border-white/10 rounded max-h-[80vh] overflow-hidden">
+        <img id="screenshot-img" src="" alt="System Display Screenshot" class="w-full max-h-[70vh] object-contain" />
+        <!-- Loading spinner overlay -->
+        <div id="screenshot-loading"
+          class="absolute inset-0 flex justify-center items-center bg-black/50 font-mono text-white text-xs">
+          CAPTURE_IN_PROGRESS...
+        </div>
+      </div>
+      <div class="flex justify-between w-full font-mono font-bold text-[10px] text-zinc-400 tracking-wider">
+        <span id="screenshot-timestamp">TIMESTAMP: --</span>
+        <a id="screenshot-download-link" href="#" download="screenshot.png" class="text-white hover:underline">[DOWNLOAD
+          IMAGE]</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

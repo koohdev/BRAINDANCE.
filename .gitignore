@@ -1,0 +1,39 @@
+# Python Caches & Compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+dist/
+build/
+*.egg-info/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Braindance Local Configuration & Logs
+# (We keep braindance_config.json.example tracked)
+braindance_config.json
+*.log
+braindance.log
+
+# Generated Diagnostic Reports / Temp Files
+battery-report.html

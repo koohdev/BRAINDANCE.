@@ -1,0 +1,8 @@
+{
+  "auth_token": "YOUR_SECRET_SECURE_TOKEN_HERE",
+  "allowed_ips": [
+    "127.0.0.1"
+  ],
+  "firewall_enabled": false,
+  "remote_shell_enabled": false
+}
